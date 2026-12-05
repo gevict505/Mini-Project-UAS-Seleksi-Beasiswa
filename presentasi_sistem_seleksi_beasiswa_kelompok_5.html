@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Mini Project 2 - Sistem Seleksi Beasiswa (Kelompok 5)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slide-w: 1280px;
+            --slide-h: 720px;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e2e8f0;
+            color: #0f172a;
+            margin: 0;
+            padding: 0;
+        }
+        code, pre, .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Slide 16:9 Canvas */
+        .slide-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px 88px 16px;
+            gap: 28px;
+        }
+        .slide {
+            width: var(--slide-w);
+            height: var(--slide-h);
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
+            border: 1px solid #cbd5e1;
+            padding: 38px 48px 34px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        /* Single Slide Presentation Mode */
+        body.mode-single {
+            overflow: hidden;
+            height: 100vh;
+            background-color: #0f172a;
+        }
+        body.mode-single .slide-wrapper {
+            height: calc(100vh - 60px);
+            padding: 12px;
+            justify-content: center;
+            overflow: hidden;
+        }
+        body.mode-single .slide {
+            display: none;
+            transform-origin: center center;
+        }
+        body.mode-single .slide.active {
+            display: flex;
+        }
+
+        /* Top Accent Bar */
+        .slide::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #1e3a8a 0%, #0f766e 100%);
+        }
+
+        /* Screenshot Placeholder Box */
+        .ss-box {
+            border: 2px dashed #94a3b8;
+            background-color: #f8fafc;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 160px;
+        }
+        .ss-box:hover {
+            border-color: #1e3a8a;
+            background-color: #eff6ff;
+        }
+        .ss-box.has-image {
+            border-style: solid;
+            border-color: #cbd5e1;
+            background-color: #0f172a;
+            padding: 6px;
+        }
+        .ss-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        .ss-change-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .ss-box.has-image:hover .ss-change-btn {
+            opacity: 1;
+        }
+
+        /* Flowchart SVG Typography */
+        .fc-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            fill: #0f172a;
+        }
+        .fc-text-sm {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            fill: #0f172a;
+        }
+        .fc-text-white {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            fill: #ffffff;
+        }
+        .fc-label-yes {
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            fill: #047857;
+        }
+        .fc-label-no {
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            fill: #b91c1c;
+        }
+
+        /* Print / Export PDF 16:9 */
+        @media print {
+            @page {
+                size: 1280px 720px;
+                margin: 0;
+            }
+            body, body.mode-single {
+                background: #ffffff !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .slide-wrapper {
+                padding: 0 !important;
+                gap: 0 !important;
+                display: block !important;
+                height: auto !important;
+            }
+            .slide, body.mode-single .slide {
+                display: flex !important;
+                transform: none !important;
+                width: 1280px !important;
+                height: 720px !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .ss-change-btn {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="mode-single">
+
+<!-- Global SVG Arrow Marker Definition -->
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+        <marker id="arrow-yes" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+        </marker>
+        <marker id="arrow-no" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+        </marker>
+    </defs>
+</svg>
+
+<!-- Hidden File Input for Screenshot Upload -->
+<input type="file" id="ssFileInput" accept="image/*" class="hidden">
+
+<main class="slide-wrapper" id="slideContainer">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide active justify-center items-start bg-slate-50" data-title="Sampul Presentasi">
+        <div class="w-full my-auto px-6">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-900/10 text-blue-900 font-semibold text-base mb-6">
+                <span>TUGAS LANJUTAN MINI PROJECT 1 (UTS)</span>
+                <span>•</span>
+                <span>PEMROGRAMAN BAHASA C</span>
+            </div>
+            <h1 class="text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-5">
+                Sistem Seleksi Beasiswa
+            </h1>
+            <p class="text-2xl text-slate-600 font-medium max-w-4xl leading-relaxed mb-12">
+                Pengembangan Aplikasi Pengelolaan Pendaftaran, Evaluasi Kriteria, Penyimpanan File, dan Laporan Rekapitulasi Menggunakan Array, String, Pointer, Struct, dan Operasi File.
+            </p>
+            <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200 max-w-4xl">
+                <div>
+                    <div class="text-sm font-semibold uppercase tracking-wider text-slate-400">Kelompok & Kelas</div>
+                    <div class="text-xl font-bold text-slate-800 mt-1">Kelompok 5 / 1 TK-C</div>
+                </div>
+                <div>
+                    <div class="text-sm font-semibold uppercase tracking-wider text-slate-400">Program Studi</div>
+                    <div class="text-xl font-bold text-slate-800 mt-1">Teknik Komputer — PENS</div>
+                </div>
+                <div>
+                    <div class="text-sm font-semibold uppercase tracking-wider text-slate-400">Tahun Akademik</div>
+                    <div class="text-xl font-bold text-slate-800 mt-1">2026</div>
+                </div>
+            </div>
+        </div>
+        <div class="w-full flex justify-between items-center text-sm text-slate-400 px-6">
+            <span>Mini Project 2 (UAS) — Sistem Seleksi Beasiswa</span>
+            <span>Slide 1</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: DESKRIPSI PERMASALAHAN ==================== -->
+    <section class="slide" data-title="Deskripsi Permasalahan">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">01 • Latar Belakang</div>
+            <h2 class="text-4xl font-extrabold text-slate-900 mt-1">Deskripsi Permasalahan</h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-7 my-auto">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-lg bg-blue-900 text-white font-bold text-xl flex items-center justify-center mb-5">1</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Permasalahan yang Melatarbelakangi</h3>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Proses seleksi beasiswa secara manual rawan mengalami kesalahan verifikasi syarat IPK, semester, dan penghasilan orang tua, serta tidak mencatat seluruh alasan ketidaklulusan secara rinci.
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-200 text-sm font-semibold text-blue-900">Evaluasi Manual & Tidak Persisten</div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-lg bg-teal-700 text-white font-bold text-xl flex items-center justify-center mb-5">2</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Permasalahan yang Perlu Diselesaikan</h3>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Kapasitas penyimpanan banyak data pendaftar, validasi input NRP dan nilai akademik, pencarian cepat berdasarkan NRP/nama, serta penyimpanan data ke file agar tidak hilang saat program ditutup.
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-200 text-sm font-semibold text-teal-700">Pengelolaan Data & Penyimpanan File</div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-lg bg-slate-800 text-white font-bold text-xl flex items-center justify-center mb-5">3</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Alasan Program Dibuat</h3>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Agar proses pendaftaran, pemeriksaan kriteria beasiswa, pembaruan data, hingga pembuatan laporan rekapitulasi dapat berjalan cepat, objektif, tervalidasi, dan terintegrasi.
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-200 text-sm font-semibold text-slate-700">Otomatisasi & Laporan Akurat</div>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 2</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: TUJUAN PROGRAM ==================== -->
+    <section class="slide" data-title="Tujuan Program">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">02 • Sasaran Pengembangan</div>
+            <h2 class="text-4xl font-extrabold text-slate-900 mt-1">Tujuan Program</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 my-auto">
+            <div class="flex items-center gap-5 bg-slate-50 border border-slate-200 rounded-xl px-6 py-4">
+                <span class="w-10 h-10 rounded-lg bg-blue-900 text-white font-bold text-lg flex items-center justify-center shrink-0">1</span>
+                <p class="text-xl text-slate-800 font-medium">Membangun sistem pengelolaan pendaftaran beasiswa yang tervalidasi (NRP 10 digit unik, nama, semester, IPK, penghasilan, dan tanggungan).</p>
+            </div>
+            <div class="flex items-center gap-5 bg-slate-50 border border-slate-200 rounded-xl px-6 py-4">
+                <span class="w-10 h-10 rounded-lg bg-blue-900 text-white font-bold text-lg flex items-center justify-center shrink-0">2</span>
+                <p class="text-xl text-slate-800 font-medium">Mempermudah pencarian, pengurutan IPK, pembaruan, serta penghapusan data pendaftar menggunakan pointer.</p>
+            </div>
+            <div class="flex items-center gap-5 bg-slate-50 border border-slate-200 rounded-xl px-6 py-4">
+                <span class="w-10 h-10 rounded-lg bg-blue-900 text-white font-bold text-lg flex items-center justify-center shrink-0">3</span>
+                <p class="text-xl text-slate-800 font-medium">Mengotomatiskan proses seleksi kelayakan beasiswa beserta pencatatan seluruh alasan penolakan secara lengkap.</p>
+            </div>
+            <div class="flex items-center gap-5 bg-slate-50 border border-slate-200 rounded-xl px-6 py-4">
+                <span class="w-10 h-10 rounded-lg bg-teal-700 text-white font-bold text-lg flex items-center justify-center shrink-0">4</span>
+                <p class="text-xl text-slate-800 font-medium">Menyediakan penyimpanan dan pembacaan data permanen ke file eksternal (<code class="text-base bg-slate-200 px-2 py-0.5 rounded">.txt</code>) serta laporan rekapitulasi statistik.</p>
+            </div>
+            <div class="flex items-center gap-5 bg-slate-50 border border-slate-200 rounded-xl px-6 py-4">
+                <span class="w-10 h-10 rounded-lg bg-teal-700 text-white font-bold text-lg flex items-center justify-center shrink-0">5</span>
+                <p class="text-xl text-slate-800 font-medium">Menerapkan materi <strong>Array, String, Pointer, Struct, dan Operasi File</strong> dalam satu program bahasa C yang terintegrasi.</p>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 3</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: FITUR PROGRAM ==================== -->
+    <section class="slide" data-title="Fitur Program">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">03 • Spesifikasi Menu</div>
+            <h2 class="text-4xl font-extrabold text-slate-900 mt-1">Fitur Utama Program</h2>
+        </div>
+
+        <div class="my-auto overflow-hidden rounded-xl border border-slate-300">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-900 text-white text-base">
+                        <th class="py-2.5 px-4 w-16 text-center">No</th>
+                        <th class="py-2.5 px-4 w-64">Fitur Menu</th>
+                        <th class="py-2.5 px-4">Keterangan Fungsi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-base">
+                    <tr class="bg-white"><td class="py-2 px-4 text-center font-bold text-blue-900">1</td><td class="py-2 px-4 font-semibold">Tambah Data</td><td class="py-2 px-4 text-slate-700">Mendaftarkan mahasiswa baru dengan validasi NRP 10 digit unik, nama, semester, IPK, penghasilan, dan tanggungan.</td></tr>
+                    <tr class="bg-slate-50"><td class="py-2 px-4 text-center font-bold text-blue-900">2</td><td class="py-2 px-4 font-semibold">Tampilkan Data</td><td class="py-2 px-4 text-slate-700">Menampilkan tabel seluruh mahasiswa berdasarkan urutan input atau diurutkan dari IPK tertinggi via pointer.</td></tr>
+                    <tr class="bg-white"><td class="py-2 px-4 text-center font-bold text-blue-900">3</td><td class="py-2 px-4 font-semibold">Cari Data</td><td class="py-2 px-4 text-slate-700">Mencari mahasiswa berdasarkan NRP persis (<code class="text-sm">strcmp</code>), nama persis, atau potongan kata (<code class="text-sm">strstr</code>).</td></tr>
+                    <tr class="bg-slate-50"><td class="py-2 px-4 text-center font-bold text-blue-900">4</td><td class="py-2 px-4 font-semibold">Ubah Data</td><td class="py-2 px-4 text-slate-700">Memperbarui nama, semester, IPK, atau data pendukung mahasiswa melalui pointer dan mereset status seleksi.</td></tr>
+                    <tr class="bg-white"><td class="py-2 px-4 text-center font-bold text-blue-900">5</td><td class="py-2 px-4 font-semibold">Hapus Data</td><td class="py-2 px-4 text-slate-700">Menghapus data mahasiswa berdasarkan NRP dengan konfirmasi dan menggeser elemen array di belakangnya.</td></tr>
+                    <tr class="bg-slate-50"><td class="py-2 px-4 text-center font-bold text-teal-700">6</td><td class="py-2 px-4 font-semibold">Proses Transaksi</td><td class="py-2 px-4 text-slate-700">Mengevaluasi kelulusan seleksi seluruh mahasiswa berdasarkan kriteria atau mengubah ambang batas kriteria.</td></tr>
+                    <tr class="bg-white"><td class="py-2 px-4 text-center font-bold text-teal-700">7</td><td class="py-2 px-4 font-semibold">Simpan Data</td><td class="py-2 px-4 text-slate-700">Menyimpan data pendaftaran ke <code class="text-sm">data_mahasiswa.txt</code> dan status seleksi ke <code class="text-sm">hasil_seleksi.txt</code>.</td></tr>
+                    <tr class="bg-slate-50"><td class="py-2 px-4 text-center font-bold text-teal-700">8</td><td class="py-2 px-4 font-semibold">Baca Data</td><td class="py-2 px-4 text-slate-700">Memuat ulang data dari file eksternal ke memori dengan validasi format baris serta penanganan jika file belum ada.</td></tr>
+                    <tr class="bg-white"><td class="py-2 px-4 text-center font-bold text-teal-700">9</td><td class="py-2 px-4 font-semibold">Laporan</td><td class="py-2 px-4 text-slate-700">Menampilkan statistik kelulusan, IPK rata-rata/min/maks, daftar penerima, dan opsi ekspor ke <code class="text-sm">laporan_seleksi.txt</code>.</td></tr>
+                    <tr class="bg-slate-50"><td class="py-2 px-4 text-center font-bold text-slate-700">0</td><td class="py-2 px-4 font-semibold">Keluar</td><td class="py-2 px-4 text-slate-700">Menawarkan penyimpanan jika ada perubahan yang belum tersimpan, mencatat log selesai, lalu mengakhiri program.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 4</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: FLOWCHART MENU UTAMA ==================== -->
+    <section class="slide" data-title="Flowchart Menu Utama">
+        <div class="flex justify-between items-end">
+            <div>
+                <div class="text-sm font-bold uppercase tracking-wider text-teal-700">04 • Diagram Alur Program</div>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Flowchart — Program Utama (<code class="text-2xl text-blue-900">main</code>)</h2>
+            </div>
+            <span class="text-sm font-medium text-slate-500">Alur inisialisasi file & navigasi menu 0–9</span>
+        </div>
+
+        <div class="my-auto w-full flex justify-center">
+            <svg viewBox="0 0 1160 490" class="w-full h-auto max-h-[500px]">
+                <!-- Mulai -->
+                <rect x="20" y="25" width="120" height="46" rx="23" fill="#1e3a8a"/>
+                <text x="80" y="53" text-anchor="middle" class="fc-text-white">Mulai</text>
+                <line x1="140" y1="48" x2="185" y2="48" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <!-- Baca File Awal -->
+                <rect x="190" y="20" width="220" height="56" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+                <text x="300" y="44" text-anchor="middle" class="fc-text">Panggil bacaDariFile()</text>
+                <text x="300" y="64" text-anchor="middle" class="fc-text-sm">Cek data_mahasiswa.txt</text>
+                <line x1="410" y1="48" x2="465" y2="48" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <!-- Diamond File Ditemukan? -->
+                <polygon points="565,10 665,48 565,86 465,48" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                <text x="565" y="45" text-anchor="middle" class="fc-text-sm">File data</text>
+                <text x="565" y="61" text-anchor="middle" class="fc-text-sm">ditemukan?</text>
+
+                <!-- Tidak: Muat 10 data contoh -->
+                <line x1="665" y1="48" x2="735" y2="48" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrow-no)"/>
+                <text x="698" y="40" text-anchor="middle" class="fc-label-no">Tidak</text>
+                <rect x="740" y="20" width="240" height="56" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                <text x="860" y="44" text-anchor="middle" class="fc-text">muatDataContoh()</text>
+                <text x="860" y="64" text-anchor="middle" class="fc-text-sm">Muat 10 data ke memori</text>
+
+                <!-- Merge ke Tampil Menu -->
+                <line x1="565" y1="86" x2="565" y2="122" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-yes)"/>
+                <text x="582" y="108" class="fc-label-yes">Ya</text>
+                <polyline points="860,76 860,104 565,104" fill="none" stroke="#475569" stroke-width="2"/>
+
+                <!-- Tampil Menu Utama -->
+                <polygon points="435,126 715,126 695,180 415,180" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                <text x="565" y="149" text-anchor="middle" class="fc-text">Tampilkan Menu Utama (1–9 &amp; 0)</text>
+                <text x="565" y="169" text-anchor="middle" class="fc-text-sm">Input pilihan pengguna</text>
+                <line x1="565" y1="180" x2="565" y2="212" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <!-- Bus Horizontal Switch-Case -->
+                <line x1="80" y1="214" x2="1070" y2="214" stroke="#1e3a8a" stroke-width="2.5"/>
+
+                <!-- Cabang 1..9 -->
+                <g>
+                    <line x1="80" y1="214" x2="80" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                    <rect x="25" y="248" width="110" height="62" rx="8" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="80" y="274" text-anchor="middle" class="fc-text">Menu 1</text>
+                    <text x="80" y="294" text-anchor="middle" class="fc-text-sm">Tambah Data</text>
+
+                    <line x1="202" y1="214" x2="202" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                    <rect x="147" y="248" width="110" height="62" rx="8" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="202" y="274" text-anchor="middle" class="fc-text">Menu 2</text>
+                    <text x="202" y="294" text-anchor="middle" class="fc-text-sm">Tampil Data</text>
+
+                    <line x1="324" y1="214" x2="324" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                    <rect x="269" y="248" width="110" height="62" rx="8" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="324" y="274" text-anchor="middle" class="fc-text">Menu 3</text>
+                    <text x="324" y="294" text-anchor="middle" class="fc-text-sm">Cari Data</text>
+
+                    <line x1="446" y1="214" x2="446" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                    <rect x="391" y="248" width="110" height="62" rx="8" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="446" y="274" text-anchor="middle" class="fc-text">Menu 4 &amp; 5</text>
+                    <text x="446" y="294" text-anchor="middle" class="fc-text-sm">Ubah / Hapus</text>
+
+                    <line x1="568" y1="214" x2="568" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                    <rect x="513" y="248" width="110" height="62" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+                    <text x="568" y="274" text-anchor="middle" class="fc-text">Menu 6</text>
+                    <text x="568" y="294" text-anchor="middle" class="fc-text-sm">Proses Seleksi</text>
+
+                    <line x1="690" y1="214" x2="690" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                    <rect x="635" y="248" width="110" height="62" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+                    <text x="690" y="274" text-anchor="middle" class="fc-text">Menu 7 &amp; 8</text>
+                    <text x="690" y="294" text-anchor="middle" class="fc-text-sm">Simpan / Baca</text>
+
+                    <line x1="812" y1="214" x2="812" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                    <rect x="757" y="248" width="110" height="62" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+                    <text x="812" y="274" text-anchor="middle" class="fc-text">Menu 9</text>
+                    <text x="812" y="294" text-anchor="middle" class="fc-text-sm">Laporan</text>
+                </g>
+
+                <!-- Loop kembali ke menu utama -->
+                <line x1="80" y1="310" x2="80" y2="345" stroke="#475569" stroke-width="2"/>
+                <line x1="202" y1="310" x2="202" y2="345" stroke="#475569" stroke-width="2"/>
+                <line x1="324" y1="310" x2="324" y2="345" stroke="#475569" stroke-width="2"/>
+                <line x1="446" y1="310" x2="446" y2="345" stroke="#475569" stroke-width="2"/>
+                <line x1="568" y1="310" x2="568" y2="345" stroke="#475569" stroke-width="2"/>
+                <line x1="690" y1="310" x2="690" y2="345" stroke="#475569" stroke-width="2"/>
+                <line x1="812" y1="310" x2="812" y2="345" stroke="#475569" stroke-width="2"/>
+                <polyline points="812,345 12,345 12,153 418,153" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="410" y="365" text-anchor="middle" class="fc-text-sm">Kembali ke perulangan menu utama</text>
+
+                <!-- Cabang Pilihan Tidak Valid -->
+                <line x1="940" y1="214" x2="940" y2="245" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-no)"/>
+                <rect x="882" y="248" width="116" height="62" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                <text x="940" y="274" text-anchor="middle" class="fc-text-sm">Selain 0–9</text>
+                <text x="940" y="293" text-anchor="middle" class="fc-text-sm">Pesan Error</text>
+                <line x1="940" y1="310" x2="940" y2="345" stroke="#b91c1c" stroke-width="2"/>
+                <line x1="812" y1="345" x2="940" y2="345" stroke="#475569" stroke-width="2"/>
+
+                <!-- Cabang Menu 0 Keluar -->
+                <line x1="1070" y1="214" x2="1070" y2="245" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arrow)"/>
+                <rect x="1012" y="248" width="116" height="56" rx="8" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+                <text x="1070" y="273" text-anchor="middle" class="fc-text">Menu 0</text>
+                <text x="1070" y="292" text-anchor="middle" class="fc-text-sm">Cek Simpan</text>
+                <line x1="1070" y1="304" x2="1070" y2="342" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <rect x="1000" y="346" width="140" height="54" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+                <text x="1070" y="370" text-anchor="middle" class="fc-text-sm">catatLog("Selesai")</text>
+                <text x="1070" y="388" text-anchor="middle" class="fc-text-sm">&amp; Salam Penutup</text>
+                <line x1="1070" y1="400" x2="1070" y2="430" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <rect x="1010" y="434" width="120" height="44" rx="22" fill="#0f172a"/>
+                <text x="1070" y="461" text-anchor="middle" class="fc-text-white">Selesai</text>
+            </svg>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 5</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: FLOWCHART MENU 1 & MENU 2 ==================== -->
+    <section class="slide" data-title="Flowchart Menu 1 & Menu 2">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">04 • Diagram Alur Modul 1</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Flowchart — Menu 1 (Tambah Data) &amp; Menu 2 (Tampilkan Data)</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 my-auto">
+            <!-- Menu 1 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="text-lg font-bold text-blue-900 text-center mb-2">Menu 1 — Tambah Data Mahasiswa</div>
+                <svg viewBox="0 0 540 440" class="w-full h-auto">
+                    <rect x="210" y="8" width="120" height="38" rx="19" fill="#1e3a8a"/>
+                    <text x="270" y="32" text-anchor="middle" class="fc-text-white">Mulai</text>
+                    <line x1="270" y1="46" x2="270" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="270,73 385,108 270,143 155,108" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="270" y="105" text-anchor="middle" class="fc-text-sm">Jumlah data</text>
+                    <text x="270" y="121" text-anchor="middle" class="fc-text-sm">&gt;= 100 (MAKS)?</text>
+
+                    <line x1="385" y1="108" x2="415" y2="108" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-no)"/>
+                    <text x="398" y="100" text-anchor="middle" class="fc-label-no">Ya</text>
+                    <rect x="418" y="83" width="114" height="50" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                    <text x="475" y="105" text-anchor="middle" class="fc-text-sm">Cetak pesan</text>
+                    <text x="475" y="122" text-anchor="middle" class="fc-text-sm">Data penuh</text>
+                    <polyline points="475,133 475,412 335,412" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <line x1="270" y1="143" x2="270" y2="170" stroke="#047857" stroke-width="2" marker-end="url(#arrow-yes)"/>
+                    <text x="286" y="160" class="fc-label-yes">Tidak</text>
+
+                    <polygon points="145,173 415,173 398,218 128,218" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <text x="270" y="193" text-anchor="middle" class="fc-text-sm">Input NRP (10 digit unik) &amp; Nama</text>
+                    <text x="270" y="210" text-anchor="middle" class="fc-text-sm">Input Semester, IPK, Penghasilan, Tanggungan</text>
+                    <line x1="270" y1="218" x2="270" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="270,248 375,278 270,308 165,278" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="270" y="282" text-anchor="middle" class="fc-text-sm">Semua valid?</text>
+                    <polyline points="165,278 95,278 95,195 132,195" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-no)"/>
+                    <text x="125" y="270" class="fc-label-no">Tidak</text>
+
+                    <line x1="270" y1="308" x2="270" y2="332" stroke="#047857" stroke-width="2" marker-end="url(#arrow-yes)"/>
+                    <text x="286" y="324" class="fc-label-yes">Ya</text>
+
+                    <rect x="125" y="335" width="290" height="44" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="270" y="354" text-anchor="middle" class="fc-text-sm">Simpan ke struct via pointer, resetHasil(),</text>
+                    <text x="270" y="370" text-anchor="middle" class="fc-text-sm">jumlah++, dan catatLog()</text>
+                    <line x1="270" y1="379" x2="270" y2="393" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <rect x="210" y="395" width="120" height="36" rx="18" fill="#0f172a"/>
+                    <text x="270" y="418" text-anchor="middle" class="fc-text-white">Selesai</text>
+                </svg>
+            </div>
+
+            <!-- Menu 2 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="text-lg font-bold text-blue-900 text-center mb-2">Menu 2 — Tampilkan Data Mahasiswa</div>
+                <svg viewBox="0 0 540 440" class="w-full h-auto">
+                    <rect x="210" y="8" width="120" height="38" rx="19" fill="#1e3a8a"/>
+                    <text x="270" y="32" text-anchor="middle" class="fc-text-white">Mulai</text>
+                    <line x1="270" y1="46" x2="270" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="270,73 375,105 270,137 165,105" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="270" y="109" text-anchor="middle" class="fc-text-sm">jumlah == 0?</text>
+
+                    <line x1="375" y1="105" x2="412" y2="105" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-no)"/>
+                    <text x="392" y="97" text-anchor="middle" class="fc-label-no">Ya</text>
+                    <rect x="415" y="80" width="116" height="50" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                    <text x="473" y="102" text-anchor="middle" class="fc-text-sm">Belum ada</text>
+                    <text x="473" y="119" text-anchor="middle" class="fc-text-sm">data</text>
+                    <polyline points="473,130 473,412 335,412" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <line x1="270" y1="137" x2="270" y2="165" stroke="#047857" stroke-width="2" marker-end="url(#arrow-yes)"/>
+                    <text x="286" y="155" class="fc-label-yes">Tidak</text>
+
+                    <polygon points="145,168 415,168 398,210 128,210" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <text x="270" y="187" text-anchor="middle" class="fc-text-sm">Pilih Urutan Tampilan:</text>
+                    <text x="270" y="203" text-anchor="middle" class="fc-text-sm">1. Sesuai Input  |  2. IPK Tertinggi</text>
+                    <line x1="270" y1="210" x2="270" y2="236" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="270,239 375,270 270,301 165,270" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="270" y="274" text-anchor="middle" class="fc-text-sm">Pilih == 2?</text>
+
+                    <line x1="165" y1="270" x2="132" y2="270" stroke="#047857" stroke-width="2" marker-end="url(#arrow-yes)"/>
+                    <text x="150" y="262" text-anchor="middle" class="fc-label-yes">Ya</text>
+                    <rect x="10" y="244" width="118" height="52" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="69" y="267" text-anchor="middle" class="fc-text-sm">urutkanIPK()</text>
+                    <text x="69" y="284" text-anchor="middle" class="fc-text-sm">via pointer[]</text>
+                    <polyline points="69,296 69,356 135,356" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <line x1="270" y1="301" x2="270" y2="332" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+                    <text x="292" y="320" class="fc-label-no">Tidak</text>
+
+                    <polygon points="145,335 405,335 390,377 130,377" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <text x="270" y="360" text-anchor="middle" class="fc-text-sm">Cetak Header &amp; Seluruh Baris Tabel Mahasiswa</text>
+                    <line x1="270" y1="377" x2="270" y2="393" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <rect x="210" y="395" width="120" height="36" rx="18" fill="#0f172a"/>
+                    <text x="270" y="418" text-anchor="middle" class="fc-text-white">Selesai</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 6</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: FLOWCHART MENU 3 ==================== -->
+    <section class="slide" data-title="Flowchart Menu 3">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">04 • Diagram Alur Modul 2</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Flowchart — Menu 3 (Cari Data Mahasiswa)</h2>
+        </div>
+
+        <div class="my-auto w-full flex justify-center">
+            <svg viewBox="0 0 1160 470" class="w-full h-auto max-h-[480px]">
+                <rect x="30" y="35" width="120" height="46" rx="23" fill="#1e3a8a"/>
+                <text x="90" y="63" text-anchor="middle" class="fc-text-white">Mulai</text>
+                <line x1="150" y1="58" x2="205" y2="58" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <polygon points="315,18 420,58 315,98 210,58" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                <text x="315" y="62" text-anchor="middle" class="fc-text">jumlah == 0?</text>
+
+                <!-- Ya: Data kosong -->
+                <line x1="315" y1="98" x2="315" y2="155" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrow-no)"/>
+                <text x="332" y="130" class="fc-label-no">Ya</text>
+                <rect x="225" y="160" width="180" height="54" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                <text x="315" y="184" text-anchor="middle" class="fc-text-sm">Cetak: Belum ada</text>
+                <text x="315" y="202" text-anchor="middle" class="fc-text-sm">data mahasiswa</text>
+                <polyline points="315,214 315,432 975,432" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <!-- Tidak: Pilih Mode Pencarian -->
+                <line x1="420" y1="58" x2="485" y2="58" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-yes)"/>
+                <text x="450" y="50" text-anchor="middle" class="fc-label-yes">Tidak</text>
+
+                <polygon points="505,24 815,24 795,92 485,92" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                <text x="650" y="50" text-anchor="middle" class="fc-text">Pilih Mode Pencarian &amp; Input Kata Kunci</text>
+                <text x="650" y="72" text-anchor="middle" class="fc-text-sm">1. NRP (strcmp)  |  2. Nama Persis (strcmp)  |  3. Potongan Nama (strstr)</text>
+                <line x1="650" y1="92" x2="650" y2="132" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <!-- Proses Loop Pointer -->
+                <rect x="495" y="136" width="310" height="58" rx="8" fill="#f1f5f9" stroke="#1e3a8a" stroke-width="2"/>
+                <text x="650" y="161" text-anchor="middle" class="fc-text">Telusuri Array via Pointer (p = data)</text>
+                <text x="650" y="181" text-anchor="middle" class="fc-text-sm">Bandingkan kunci menggunakan strcmp() / strstr()</text>
+                <line x1="650" y1="194" x2="650" y2="232" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <!-- Diamond Hasil Ditemukan? -->
+                <polygon points="650,236 780,280 650,324 520,280" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                <text x="650" y="276" text-anchor="middle" class="fc-text">Jumlah data</text>
+                <text x="650" y="294" text-anchor="middle" class="fc-text">ditemukan?</text>
+
+                <!-- 0 Data -->
+                <line x1="520" y1="280" x2="435" y2="280" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrow-no)"/>
+                <text x="478" y="272" text-anchor="middle" class="fc-label-no">0 (Kosong)</text>
+                <rect x="350" y="330" width="170" height="56" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                <text x="435" y="354" text-anchor="middle" class="fc-text-sm">Cetak: Data</text>
+                <text x="435" y="372" text-anchor="middle" class="fc-text-sm">tidak ditemukan</text>
+                <polyline points="435,280 435,326" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrow-no)"/>
+                <line x1="435" y1="386" x2="435" y2="432" stroke="#475569" stroke-width="2"/>
+
+                <!-- 1 Data -->
+                <line x1="650" y1="324" x2="650" y2="345" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-yes)"/>
+                <text x="678" y="338" class="fc-label-yes">1 Data</text>
+                <polygon points="565,348 750,348 735,396 550,396" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                <text x="650" y="376" text-anchor="middle" class="fc-text-sm">tampilDetail(hasil[0])</text>
+                <line x1="650" y1="396" x2="650" y2="432" stroke="#475569" stroke-width="2"/>
+
+                <!-- > 1 Data -->
+                <line x1="780" y1="280" x2="880" y2="280" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-yes)"/>
+                <text x="828" y="272" text-anchor="middle" class="fc-label-yes">&gt; 1 Data</text>
+                <polygon points="800,348 1005,348 990,396 785,396" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                <text x="895" y="376" text-anchor="middle" class="fc-text-sm">Cetak Tabel Semua Hasil</text>
+                <polyline points="880,280 895,280 895,344" fill="none" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-yes)"/>
+                <line x1="895" y1="396" x2="895" y2="432" stroke="#475569" stroke-width="2"/>
+
+                <!-- Selesai -->
+                <rect x="980" y="408" width="130" height="46" rx="23" fill="#0f172a"/>
+                <text x="1045" y="436" text-anchor="middle" class="fc-text-white">Selesai</text>
+            </svg>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 7</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: FLOWCHART MENU 4 & MENU 5 ==================== -->
+    <section class="slide" data-title="Flowchart Menu 4 & Menu 5">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">04 • Diagram Alur Modul 2</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Flowchart — Menu 4 (Ubah Data) &amp; Menu 5 (Hapus Data)</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 my-auto">
+            <!-- Menu 4 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="text-lg font-bold text-blue-900 text-center mb-2">Menu 4 — Ubah Data Mahasiswa</div>
+                <svg viewBox="0 0 540 440" class="w-full h-auto">
+                    <rect x="210" y="6" width="120" height="36" rx="18" fill="#1e3a8a"/>
+                    <text x="270" y="29" text-anchor="middle" class="fc-text-white">Mulai</text>
+                    <line x1="270" y1="42" x2="270" y2="62" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="150,65 405,65 390,104 135,104" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <text x="270" y="89" text-anchor="middle" class="fc-text-sm">Input NRP &amp; panggil cariNRP()</text>
+                    <line x1="270" y1="104" x2="270" y2="126" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="270,129 380,160 270,191 160,160" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="270" y="164" text-anchor="middle" class="fc-text-sm">NRP ditemukan?</text>
+
+                    <line x1="380" y1="160" x2="412" y2="160" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-no)"/>
+                    <text x="395" y="152" text-anchor="middle" class="fc-label-no">Tidak</text>
+                    <rect x="415" y="137" width="116" height="46" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                    <text x="473" y="158" text-anchor="middle" class="fc-text-sm">NRP tidak</text>
+                    <text x="473" y="174" text-anchor="middle" class="fc-text-sm">ditemukan</text>
+                    <polyline points="473,183 473,414 335,414" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <line x1="270" y1="191" x2="270" y2="215" stroke="#047857" stroke-width="2" marker-end="url(#arrow-yes)"/>
+                    <text x="286" y="207" class="fc-label-yes">Ya</text>
+
+                    <polygon points="130,218 425,218 408,262 113,262" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <text x="270" y="237" text-anchor="middle" class="fc-text-sm">Tampilkan detail lama, input field baru</text>
+                    <text x="270" y="253" text-anchor="middle" class="fc-text-sm">(Tekan Enter jika tidak mengubah field)</text>
+                    <line x1="270" y1="262" x2="270" y2="284" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="270,287 375,314 270,341 165,314" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="270" y="318" text-anchor="middle" class="fc-text-sm">Ada perubahan?</text>
+                    <polyline points="165,314 85,314 85,414 206,414" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-no)"/>
+                    <text x="125" y="306" class="fc-label-no">Tidak</text>
+
+                    <line x1="270" y1="341" x2="270" y2="358" stroke="#047857" stroke-width="2" marker-end="url(#arrow-yes)"/>
+                    <rect x="115" y="360" width="310" height="32" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="270" y="381" text-anchor="middle" class="fc-text-sm">Update via pointer &amp; resetHasil(m)</text>
+                    <line x1="270" y1="392" x2="270" y2="397" stroke="#475569" stroke-width="2"/>
+
+                    <rect x="210" y="398" width="120" height="34" rx="17" fill="#0f172a"/>
+                    <text x="270" y="420" text-anchor="middle" class="fc-text-white">Selesai</text>
+                </svg>
+            </div>
+
+            <!-- Menu 5 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="text-lg font-bold text-blue-900 text-center mb-2">Menu 5 — Hapus Data Mahasiswa</div>
+                <svg viewBox="0 0 540 440" class="w-full h-auto">
+                    <rect x="210" y="6" width="120" height="36" rx="18" fill="#1e3a8a"/>
+                    <text x="270" y="29" text-anchor="middle" class="fc-text-white">Mulai</text>
+                    <line x1="270" y1="42" x2="270" y2="62" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="150,65 405,65 390,104 135,104" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <text x="270" y="89" text-anchor="middle" class="fc-text-sm">Input NRP &amp; panggil cariNRP()</text>
+                    <line x1="270" y1="104" x2="270" y2="126" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="270,129 380,160 270,191 160,160" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="270" y="164" text-anchor="middle" class="fc-text-sm">NRP ditemukan?</text>
+
+                    <line x1="380" y1="160" x2="412" y2="160" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-no)"/>
+                    <text x="395" y="152" text-anchor="middle" class="fc-label-no">Tidak</text>
+                    <rect x="415" y="137" width="116" height="46" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                    <text x="473" y="158" text-anchor="middle" class="fc-text-sm">NRP tidak</text>
+                    <text x="473" y="174" text-anchor="middle" class="fc-text-sm">ditemukan</text>
+                    <polyline points="473,183 473,414 335,414" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <line x1="270" y1="191" x2="270" y2="215" stroke="#047857" stroke-width="2" marker-end="url(#arrow-yes)"/>
+                    <text x="286" y="207" class="fc-label-yes">Ya</text>
+
+                    <polygon points="150,218 405,218 390,256 135,256" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <text x="270" y="242" text-anchor="middle" class="fc-text-sm">Tampilkan Detail &amp; Konfirmasi (y/n)</text>
+                    <line x1="270" y1="256" x2="270" y2="280" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="270,283 370,312 270,341 170,312" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="270" y="316" text-anchor="middle" class="fc-text-sm">Yakin hapus?</text>
+                    <polyline points="170,312 85,312 85,414 206,414" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-no)"/>
+                    <text x="125" y="304" class="fc-label-no">Tidak</text>
+
+                    <line x1="270" y1="341" x2="270" y2="358" stroke="#047857" stroke-width="2" marker-end="url(#arrow-yes)"/>
+                    <rect x="115" y="360" width="310" height="32" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="270" y="381" text-anchor="middle" class="fc-text-sm">Geser array via pointer, jumlah--, catatLog()</text>
+
+                    <rect x="210" y="398" width="120" height="34" rx="17" fill="#0f172a"/>
+                    <text x="270" y="420" text-anchor="middle" class="fc-text-white">Selesai</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 8</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: FLOWCHART MENU 6 ==================== -->
+    <section class="slide" data-title="Flowchart Menu 6">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">04 • Diagram Alur Modul 2</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Flowchart — Menu 6 (Proses Transaksi Seleksi)</h2>
+        </div>
+
+        <div class="my-auto w-full flex justify-center">
+            <svg viewBox="0 0 1160 470" class="w-full h-auto max-h-[480px]">
+                <rect x="30" y="35" width="120" height="46" rx="23" fill="#1e3a8a"/>
+                <text x="90" y="63" text-anchor="middle" class="fc-text-white">Mulai</text>
+                <line x1="150" y1="58" x2="195" y2="58" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <polygon points="215,24 525,24 505,92 195,92" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                <text x="360" y="50" text-anchor="middle" class="fc-text">Tampilkan Kriteria Aktif &amp; Pilih Aksi</text>
+                <text x="360" y="72" text-anchor="middle" class="fc-text-sm">1. Proses Seleksi  |  2. Ubah Kriteria  |  0. Kembali</text>
+                <line x1="515" y1="58" x2="575" y2="58" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <!-- Diamond Pilihan -->
+                <polygon points="685,14 795,58 685,102 575,58" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                <text x="685" y="55" text-anchor="middle" class="fc-text">Pilihan</text>
+                <text x="685" y="72" text-anchor="middle" class="fc-text">menu?</text>
+
+                <!-- Pilihan 0 -->
+                <line x1="795" y1="58" x2="1050" y2="58" stroke="#475569" stroke-width="2"/>
+                <text x="855" y="48" class="fc-label-no">0 (Kembali)</text>
+                <line x1="1050" y1="58" x2="1050" y2="404" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <!-- Pilihan 2: Ubah Kriteria -->
+                <line x1="685" y1="102" x2="685" y2="145" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arrow)"/>
+                <text x="755" y="130" class="fc-text-sm">Pilihan == 2</text>
+                <rect x="550" y="148" width="270" height="68" rx="8" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
+                <text x="685" y="174" text-anchor="middle" class="fc-text">Input Kriteria Baru</text>
+                <text x="685" y="196" text-anchor="middle" class="fc-text-sm">IPK Min, Semester Min, Gaji Max</text>
+                <line x1="685" y1="216" x2="685" y2="255" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <rect x="550" y="258" width="270" height="58" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+                <text x="685" y="283" text-anchor="middle" class="fc-text-sm">Reset hasil seluruh mahasiswa</text>
+                <text x="685" y="302" text-anchor="middle" class="fc-text-sm">&amp; catatLog("Ubah kriteria")</text>
+                <polyline points="685,316 685,431 980,431" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <!-- Pilihan 1: Proses Seleksi -->
+                <polyline points="575,58 555,58 555,118 240,118 240,145" fill="none" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-yes)"/>
+                <text x="395" y="111" text-anchor="middle" class="fc-label-yes">Pilihan == 1 (Proses Seleksi)</text>
+
+                <rect x="65" y="148" width="350" height="72" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+                <text x="240" y="173" text-anchor="middle" class="fc-text">Loop Pointer p = data sampai data + jumlah</text>
+                <text x="240" y="193" text-anchor="middle" class="fc-text-sm">Panggil periksaSeleksi(p, k):</text>
+                <text x="240" y="210" text-anchor="middle" class="fc-text-sm">Cek IPK &gt;= Min, Semester &gt;= Min, Gaji &lt;= Max</text>
+                <line x1="240" y1="220" x2="240" y2="255" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <rect x="65" y="258" width="350" height="62" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                <text x="240" y="283" text-anchor="middle" class="fc-text-sm">Set p-&gt;hasil.diproses = 1, p-&gt;hasil.memenuhi,</text>
+                <text x="240" y="303" text-anchor="middle" class="fc-text-sm">&amp; gabungkan seluruh alasan kegagalan</text>
+                <line x1="240" y1="320" x2="240" y2="352" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <polygon points="85,355 415,355 398,405 68,405" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                <text x="240" y="378" text-anchor="middle" class="fc-text-sm">Tampilkan Tabel Hasil &amp; Jumlah Lulus/Gagal</text>
+                <text x="240" y="396" text-anchor="middle" class="fc-text-sm">catatLog("Proses seleksi")</text>
+                <polyline points="240,405 240,431 980,431" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <rect x="985" y="408" width="130" height="46" rx="23" fill="#0f172a"/>
+                <text x="1050" y="436" text-anchor="middle" class="fc-text-white">Selesai</text>
+            </svg>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 9</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: FLOWCHART MENU 7 & MENU 8 ==================== -->
+    <section class="slide" data-title="Flowchart Menu 7 & Menu 8">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">04 • Diagram Alur Modul 3</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Flowchart — Menu 7 (Simpan Data) &amp; Menu 8 (Baca Data)</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 my-auto">
+            <!-- Menu 7 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="text-lg font-bold text-teal-700 text-center mb-2">Menu 7 — Simpan Data ke File</div>
+                <svg viewBox="0 0 540 440" class="w-full h-auto">
+                    <rect x="210" y="8" width="120" height="38" rx="19" fill="#0f766e"/>
+                    <text x="270" y="32" text-anchor="middle" class="fc-text-white">Mulai</text>
+                    <line x1="270" y1="46" x2="270" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <rect x="115" y="73" width="310" height="50" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+                    <text x="270" y="95" text-anchor="middle" class="fc-text-sm">fopen(FILE_DATA, "w") &amp;</text>
+                    <text x="270" y="113" text-anchor="middle" class="fc-text-sm">fopen(FILE_HASIL, "w")</text>
+                    <line x1="270" y1="123" x2="270" y2="148" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="270,151 380,185 270,219 160,185" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="270" y="182" text-anchor="middle" class="fc-text-sm">Kedua file</text>
+                    <text x="270" y="198" text-anchor="middle" class="fc-text-sm">berhasil dibuka?</text>
+
+                    <line x1="380" y1="185" x2="412" y2="185" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-no)"/>
+                    <text x="395" y="177" text-anchor="middle" class="fc-label-no">Tidak</text>
+                    <rect x="415" y="160" width="116" height="50" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                    <text x="473" y="182" text-anchor="middle" class="fc-text-sm">Gagal</text>
+                    <text x="473" y="198" text-anchor="middle" class="fc-text-sm">menulis file</text>
+                    <polyline points="473,210 473,412 335,412" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <line x1="270" y1="219" x2="270" y2="246" stroke="#047857" stroke-width="2" marker-end="url(#arrow-yes)"/>
+                    <text x="286" y="236" class="fc-label-yes">Ya</text>
+
+                    <rect x="105" y="249" width="330" height="60" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="270" y="271" text-anchor="middle" class="fc-text-sm">Tulis header kriteria &amp; loop tulis seluruh</text>
+                    <text x="270" y="288" text-anchor="middle" class="fc-text-sm">record mahasiswa dengan pemisah '|'</text>
+                    <text x="270" y="303" text-anchor="middle" class="fc-text-sm">menggunakan fprintf()</text>
+                    <line x1="270" y1="309" x2="270" y2="332" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="130,335 425,335 410,377 115,377" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <text x="270" y="360" text-anchor="middle" class="fc-text-sm">fclose(), tampilkan konfirmasi &amp; catatLog()</text>
+                    <line x1="270" y1="377" x2="270" y2="393" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <rect x="210" y="395" width="120" height="36" rx="18" fill="#0f172a"/>
+                    <text x="270" y="418" text-anchor="middle" class="fc-text-white">Selesai</text>
+                </svg>
+            </div>
+
+            <!-- Menu 8 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="text-lg font-bold text-teal-700 text-center mb-2">Menu 8 — Baca Data dari File</div>
+                <svg viewBox="0 0 540 440" class="w-full h-auto">
+                    <rect x="210" y="8" width="120" height="38" rx="19" fill="#0f766e"/>
+                    <text x="270" y="32" text-anchor="middle" class="fc-text-white">Mulai</text>
+                    <line x1="270" y1="46" x2="270" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <rect x="125" y="73" width="290" height="44" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+                    <text x="270" y="100" text-anchor="middle" class="fc-text-sm">fopen(FILE_DATA, "r")</text>
+                    <line x1="270" y1="117" x2="270" y2="144" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="270,147 380,181 270,215 160,181" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="270" y="178" text-anchor="middle" class="fc-text-sm">File data</text>
+                    <text x="270" y="194" text-anchor="middle" class="fc-text-sm">ditemukan?</text>
+
+                    <line x1="380" y1="181" x2="412" y2="181" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-no)"/>
+                    <text x="395" y="173" text-anchor="middle" class="fc-label-no">Tidak</text>
+                    <rect x="415" y="156" width="116" height="50" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                    <text x="473" y="178" text-anchor="middle" class="fc-text-sm">File tidak</text>
+                    <text x="473" y="194" text-anchor="middle" class="fc-text-sm">ditemukan</text>
+                    <polyline points="473,206 473,412 335,412" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <line x1="270" y1="215" x2="270" y2="244" stroke="#047857" stroke-width="2" marker-end="url(#arrow-yes)"/>
+                    <text x="286" y="233" class="fc-label-yes">Ya</text>
+
+                    <rect x="100" y="247" width="340" height="62" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="270" y="269" text-anchor="middle" class="fc-text-sm">Baca baris dengan fgets(), pecah('|'), validasi</text>
+                    <text x="270" y="286" text-anchor="middle" class="fc-text-sm">isi ke array struct, &amp; cocokkan status dari</text>
+                    <text x="270" y="302" text-anchor="middle" class="fc-text-sm">hasil_seleksi.txt lewat NRP</text>
+                    <line x1="270" y1="309" x2="270" y2="332" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <polygon points="125,335 430,335 415,377 110,377" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <text x="270" y="360" text-anchor="middle" class="fc-text-sm">fclose(), tampilkan jumlah terbaca &amp; catatLog()</text>
+                    <line x1="270" y1="377" x2="270" y2="393" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <rect x="210" y="395" width="120" height="36" rx="18" fill="#0f172a"/>
+                    <text x="270" y="418" text-anchor="middle" class="fc-text-white">Selesai</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 10</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: FLOWCHART MENU 9 ==================== -->
+    <section class="slide" data-title="Flowchart Menu 9">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">04 • Diagram Alur Modul 3</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Flowchart — Menu 9 (Laporan Rekapitulasi Seleksi)</h2>
+        </div>
+
+        <div class="my-auto w-full flex justify-center">
+            <svg viewBox="0 0 1160 470" class="w-full h-auto max-h-[480px]">
+                <rect x="30" y="35" width="120" height="46" rx="23" fill="#0f766e"/>
+                <text x="90" y="63" text-anchor="middle" class="fc-text-white">Mulai</text>
+                <line x1="150" y1="58" x2="205" y2="58" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <rect x="210" y="22" width="330" height="72" rx="8" fill="#f1f5f9" stroke="#1e3a8a" stroke-width="2"/>
+                <text x="375" y="48" text-anchor="middle" class="fc-text">hitungRekap() &amp; Analisis IPK via Pointer</text>
+                <text x="375" y="68" text-anchor="middle" class="fc-text-sm">Total, Memenuhi, Tidak Memenuhi, Belum Diproses,</text>
+                <text x="375" y="85" text-anchor="middle" class="fc-text-sm">IPK Rata-rata, Tertinggi, Terendah, &amp; Penyebab Gagal</text>
+                <line x1="540" y1="58" x2="600" y2="58" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <rect x="605" y="26" width="310" height="64" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+                <text x="760" y="53" text-anchor="middle" class="fc-text">Saring Mahasiswa Lolos</text>
+                <text x="760" y="74" text-anchor="middle" class="fc-text-sm">Urutkan IPK tertinggi dengan urutkanIPK()</text>
+                <polyline points="760,90 760,132 375,132 375,155" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <polygon points="215,158 555,158 535,212 195,212" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                <text x="375" y="182" text-anchor="middle" class="fc-text">Panggil tulisLaporan(stdout, ...)</text>
+                <text x="375" y="201" text-anchor="middle" class="fc-text-sm">Tampilkan seluruh rekap &amp; daftar penerima di layar</text>
+                <line x1="375" y1="212" x2="375" y2="248" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <polygon points="375,252 520,295 375,338 230,295" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                <text x="375" y="291" text-anchor="middle" class="fc-text">Simpan laporan ke</text>
+                <text x="375" y="309" text-anchor="middle" class="fc-text">laporan_seleksi.txt?</text>
+
+                <!-- Tidak -->
+                <line x1="230" y1="295" x2="120" y2="295" stroke="#b91c1c" stroke-width="2.2"/>
+                <text x="175" y="286" text-anchor="middle" class="fc-label-no">Tidak</text>
+                <polyline points="120,295 120,432 975,432" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <!-- Ya -->
+                <line x1="520" y1="295" x2="600" y2="295" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-yes)"/>
+                <text x="560" y="286" text-anchor="middle" class="fc-label-yes">Ya</text>
+
+                <rect x="605" y="258" width="335" height="74" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+                <text x="772" y="282" text-anchor="middle" class="fc-text">fopen(FILE_LAPORAN, "w")</text>
+                <text x="772" y="302" text-anchor="middle" class="fc-text-sm">Panggil tulisLaporan(laporan, ...) &amp; fclose()</text>
+                <text x="772" y="320" text-anchor="middle" class="fc-text-sm">Buka ulang mode "r" untuk hitung jumlah baris</text>
+                <line x1="772" y1="332" x2="772" y2="362" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+                <polygon points="625,365 935,365 920,405 610,405" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                <text x="772" y="390" text-anchor="middle" class="fc-text-sm">Cetak konfirmasi tersimpan &amp; catatLog()</text>
+                <polyline points="772,405 772,432 975,432" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <rect x="980" y="408" width="130" height="46" rx="23" fill="#0f172a"/>
+                <text x="1045" y="436" text-anchor="middle" class="fc-text-white">Selesai</text>
+            </svg>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 11</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: PENJELASAN 5 MATERI WAJIB ==================== -->
+    <section class="slide" data-title="Implementasi 5 Materi Wajib">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">05 • Konsep Pemrograman C</div>
+            <h2 class="text-4xl font-extrabold text-slate-900 mt-1">Penerapan Array, String, Pointer, Struct, dan File</h2>
+        </div>
+
+        <div class="my-auto overflow-hidden rounded-xl border border-slate-300">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-900 text-white text-lg">
+                        <th class="py-4 px-6 w-48">Materi</th>
+                        <th class="py-4 px-6">Implementasi Terintegrasi dalam Program <code class="text-base text-teal-300">beasiswa.c</code></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-lg">
+                    <tr class="bg-white">
+                        <td class="py-4 px-6 font-bold text-blue-900">Array</td>
+                        <td class="py-4 px-6 text-slate-700">Menyimpan hingga 100 record mahasiswa pada <code class="text-base bg-slate-100 px-2 py-0.5 rounded">Mahasiswa data[MAKS]</code>, array statis 10 data simulasi <code class="text-base bg-slate-100 px-2 py-0.5 rounded">contoh[10]</code>, serta array pointer <code class="text-base bg-slate-100 px-2 py-0.5 rounded">Mahasiswa *urut[MAKS]</code> dan <code class="text-base bg-slate-100 px-2 py-0.5 rounded">lolos[MAKS]</code>.</td>
+                    </tr>
+                    <tr class="bg-slate-50">
+                        <td class="py-4 px-6 font-bold text-blue-900">String</td>
+                        <td class="py-4 px-6 text-slate-700">Pengolahan NRP, nama, format Rupiah, dan alasan seleksi menggunakan <code class="text-base bg-slate-100 px-2 py-0.5 rounded">strcpy()</code>, <code class="text-base bg-slate-100 px-2 py-0.5 rounded">strcat()</code>, <code class="text-base bg-slate-100 px-2 py-0.5 rounded">strlen()</code>, <code class="text-base bg-slate-100 px-2 py-0.5 rounded">strcmp()</code> untuk pencarian persis, serta <code class="text-base bg-slate-100 px-2 py-0.5 rounded">strstr()</code> untuk pencarian kata kunci.</td>
+                    </tr>
+                    <tr class="bg-white">
+                        <td class="py-4 px-6 font-bold text-blue-900">Pointer</td>
+                        <td class="py-4 px-6 text-slate-700">Akses dan manipulasi atribut struct melalui alamat memori (<code class="text-base bg-slate-100 px-2 py-0.5 rounded">Mahasiswa *p</code>, <code class="text-base bg-slate-100 px-2 py-0.5 rounded">p-&gt;ipk</code>, <code class="text-base bg-slate-100 px-2 py-0.5 rounded">p-&gt;hasil.memenuhi</code>), pengurutan alamat pointer tanpa menyalin struct, serta geser array saat penghapusan data.</td>
+                    </tr>
+                    <tr class="bg-slate-50">
+                        <td class="py-4 px-6 font-bold text-teal-700">Structure</td>
+                        <td class="py-4 px-6 text-slate-700">Menggunakan 5 struct yang saling berkaitan: <code class="text-base bg-slate-100 px-2 py-0.5 rounded">DataPendukung</code> dan <code class="text-base bg-slate-100 px-2 py-0.5 rounded">HasilSeleksi</code> yang bersarang di dalam <code class="text-base bg-slate-100 px-2 py-0.5 rounded">Mahasiswa</code>, ditambah <code class="text-base bg-slate-100 px-2 py-0.5 rounded">Kriteria</code> dan <code class="text-base bg-slate-100 px-2 py-0.5 rounded">Rekap</code>.</td>
+                    </tr>
+                    <tr class="bg-white">
+                        <td class="py-4 px-6 font-bold text-teal-700">Operasi File</td>
+                        <td class="py-4 px-6 text-slate-700">Menggunakan <code class="text-base bg-slate-100 px-2 py-0.5 rounded">FILE*</code> dengan <code class="text-base bg-slate-100 px-2 py-0.5 rounded">fopen()</code>, <code class="text-base bg-slate-100 px-2 py-0.5 rounded">fprintf()</code>, <code class="text-base bg-slate-100 px-2 py-0.5 rounded">fgets()</code>, dan <code class="text-base bg-slate-100 px-2 py-0.5 rounded">fclose()</code> pada mode <code class="text-base">"w"</code> (simpan data &amp; laporan), <code class="text-base">"r"</code> (baca ulang &amp; verifikasi), serta <code class="text-base">"a"</code> (catatan log aktivitas).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 12</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: ANGGOTA KELOMPOK ==================== -->
+    <section class="slide" data-title="Anggota Kelompok & Kontribusi">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">06 • Pembagian Tugas</div>
+            <h2 class="text-4xl font-extrabold text-slate-900 mt-1">Anggota Kelompok 5 &amp; Kontribusinya</h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 my-auto">
+            <!-- Mahasiswa 1 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col">
+                <div class="pb-4 mb-4 border-b border-slate-200">
+                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-blue-100 text-blue-900">Mahasiswa 1 — Modul 1</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3">[Nama Mahasiswa 1]</h3>
+                    <div class="text-base font-mono text-slate-500">[NRP Mahasiswa 1]</div>
+                </div>
+                <ul class="space-y-2.5 text-base text-slate-700 leading-snug list-disc pl-5">
+                    <li>Merancang struct <code class="text-sm">Mahasiswa</code> &amp; <code class="text-sm">DataPendukung</code> untuk menampung minimal 10 record.</li>
+                    <li>Membuat fungsi validasi string NRP 10 digit unik &amp; pemformatan nama (<code class="text-sm">formatNama</code>).</li>
+                    <li>Mengakses &amp; mengisi data pendaftar lewat pointer (<code class="text-sm">menuTambah</code>).</li>
+                    <li>Menampilkan tabel data &amp; mengurutkan IPK tertinggi via array of pointer (<code class="text-sm">urutkanIPK</code>).</li>
+                </ul>
+            </div>
+
+            <!-- Mahasiswa 2 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col">
+                <div class="pb-4 mb-4 border-b border-slate-200">
+                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-indigo-100 text-indigo-900">Mahasiswa 2 — Modul 2</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3">[Nama Mahasiswa 2]</h3>
+                    <div class="text-base font-mono text-slate-500">[NRP Mahasiswa 2]</div>
+                </div>
+                <ul class="space-y-2.5 text-base text-slate-700 leading-snug list-disc pl-5">
+                    <li>Mengecek kriteria IPK minimum, semester, &amp; penghasilan serta mencatat seluruh alasan gagal (<code class="text-sm">periksaSeleksi</code>).</li>
+                    <li>Mencari mahasiswa berdasarkan NRP (<code class="text-sm">strcmp</code>) dan kata kunci nama (<code class="text-sm">strstr</code>).</li>
+                    <li>Memperbarui IPK &amp; data pendukung melalui pointer (<code class="text-sm">perbaruiIPK</code>, <code class="text-sm">menuUbah</code>).</li>
+                    <li>Menghapus data &amp; menggeser elemen array via pointer (<code class="text-sm">menuHapus</code>).</li>
+                </ul>
+            </div>
+
+            <!-- Mahasiswa 3 -->
+            <div class="bg-teal-50/60 border-2 border-teal-700/30 rounded-xl p-6 flex flex-col">
+                <div class="pb-4 mb-4 border-b border-teal-200">
+                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-teal-700 text-white">Mahasiswa 3 — Modul 3</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3">Glen Victory Sihombing</h3>
+                    <div class="text-base font-mono text-teal-800 font-semibold">3226600070</div>
+                </div>
+                <ul class="space-y-2.5 text-base text-slate-700 leading-snug list-disc pl-5">
+                    <li>Menyimpan data pendaftaran &amp; hasil seleksi ke <code class="text-sm">data_mahasiswa.txt</code> dan <code class="text-sm">hasil_seleksi.txt</code> (<code class="text-sm">simpanKeFile</code>).</li>
+                    <li>Membaca ulang data dari file &amp; menangani kondisi file belum tersedia (<code class="text-sm">bacaDariFile</code>).</li>
+                    <li>Menyusun rekapitulasi statistik seleksi &amp; ekspor ke <code class="text-sm">laporan_seleksi.txt</code> (<code class="text-sm">tulisLaporan</code>).</li>
+                    <li>Mengintegrasikan &amp; menguji keseluruhan modul program.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 13</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: INISIALISASI STRUCT ==================== -->
+    <section class="slide" data-title="Inisialisasi Awal (Struct)">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">07 • Bedah Kode &amp; Output</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Inisialisasi Awal — Struktur Data (<code class="text-2xl text-blue-900">struct</code>)</h2>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto items-stretch">
+            <div class="col-span-6 bg-slate-900 text-slate-100 rounded-xl p-5 flex flex-col justify-center">
+                <pre class="text-sm leading-relaxed overflow-x-auto"><code>typedef struct {
+    long penghasilan;
+    int tanggungan;
+} DataPendukung;
+
+typedef struct {
+    int diproses;
+    int memenuhi;
+    char alasan[200];
+} HasilSeleksi;
+
+typedef struct {
+    char nrp[16];
+    char nama[50];
+    int semester;
+    float ipk;
+    DataPendukung pendukung; // Struct bersarang 1
+    HasilSeleksi hasil;      // Struct bersarang 2
+} Mahasiswa;
+
+typedef struct {
+    float ipkMin;
+    int semesterMin;
+    long penghasilanMax;
+} Kriteria;</code></pre>
+            </div>
+
+            <div class="col-span-6 flex flex-col justify-between gap-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Relasi Antar Struktur Data</h3>
+                    <p class="text-base text-slate-600 leading-relaxed">
+                        Struct <code class="text-sm font-semibold text-blue-900">Mahasiswa</code> menggabungkan identitas akademik dengan <code class="text-sm font-semibold text-blue-900">DataPendukung</code> (Modul 1) serta <code class="text-sm font-semibold text-teal-700">HasilSeleksi</code> (Modul 2 &amp; 3) dalam satu array <code class="text-sm">data[100]</code>.
+                    </p>
+                </div>
+
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Output 1 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Tampilan awal saat program dijalankan &amp; menu utama (0–9)</div>
+                    <div class="text-xs text-blue-700 font-semibold mt-3">Klik kotak ini untuk menyisipkan gambar screenshot</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 14</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: MODUL 1 CODE & OUTPUT ==================== -->
+    <section class="slide" data-title="Implementasi Modul 1">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">07 • Bedah Kode &amp; Output</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Modul 1 — Tambah Data &amp; Pengurutan IPK via Pointer</h2>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto items-stretch">
+            <div class="col-span-6 bg-slate-900 text-slate-100 rounded-xl p-5 flex flex-col justify-center">
+                <pre class="text-sm leading-relaxed overflow-x-auto"><code>int menuTambah(Mahasiswa *data, int *jumlah) {
+    if (*jumlah >= MAKS) return 0;
+    Mahasiswa *baru = data + *jumlah; // Pointer slot baru
+
+    bacaNrpBaru(data, *jumlah, baru->nrp);
+    bacaNama("Nama lengkap : ", 0, baru->nama);
+    baru->semester = (int)bacaAngka("Semester (1-14): ", 1, 14, 0, 0);
+    baru->ipk = bacaDesimal("IPK (0.00-4.00): ", 0.0f, 4.0f, 0, 0);
+    baru->pendukung.penghasilan = bacaAngka("Gaji: ", 0, 999999999L, 0, 0);
+    baru->pendukung.tanggungan = (int)bacaAngka("Tanggungan: ", 0, 15, 0, 0);
+    resetHasil(baru);
+    (*jumlah)++;
+    return 1;
+}
+
+void urutkanIPK(Mahasiswa *daftar[], int n) {
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - 1 - i; j++)
+            if (daftar[j]->ipk < daftar[j + 1]->ipk) {
+                Mahasiswa *tmp = daftar[j];
+                daftar[j] = daftar[j + 1];
+                daftar[j + 1] = tmp;
+            }
+}</code></pre>
+            </div>
+
+            <div class="col-span-6 flex flex-col gap-4">
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Output 2 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Output Menu 1 — Tambah Data Mahasiswa Baru</div>
+                    <div class="text-xs text-blue-700 font-semibold mt-2">Klik untuk menyisipkan gambar</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Output 3 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Output Menu 2 — Tampilkan Tabel Data (Urut IPK Tertinggi)</div>
+                    <div class="text-xs text-blue-700 font-semibold mt-2">Klik untuk menyisipkan gambar</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 15</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: MODUL 2 CARI & UBAH CODE & OUTPUT ==================== -->
+    <section class="slide" data-title="Implementasi Modul 2 (Cari & Ubah)">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">07 • Bedah Kode &amp; Output</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Modul 2 — Pencarian String &amp; Pembaruan via Pointer</h2>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto items-stretch">
+            <div class="col-span-6 bg-slate-900 text-slate-100 rounded-xl p-5 flex flex-col justify-center">
+                <pre class="text-sm leading-relaxed overflow-x-auto"><code>Mahasiswa *cariNRP(Mahasiswa *data, int jumlah, const char *nrp) {
+    for (Mahasiswa *p = data; p < data + jumlah; p++) {
+        if (strcmp(p->nrp, nrp) == 0) return p;
+    }
+    return NULL;
+}
+
+int cariNama(Mahasiswa *data, int jumlah, const char *nama,
+             Mahasiswa *hasil[], int persis) {
+    int ditemukan = 0;
+    char kunci[64], target[64];
+    hurufKecil(kunci, nama);
+    for (Mahasiswa *p = data; p < data + jumlah; p++) {
+        hurufKecil(target, p->nama);
+        int cocok = persis ? (strcmp(target, kunci) == 0)
+                           : (strstr(target, kunci) != NULL);
+        if (cocok) hasil[ditemukan++] = p;
+    }
+    return ditemukan;
+}
+
+void perbaruiIPK(Mahasiswa *m, float ipkBaru) {
+    m->ipk = ipkBaru; // Manipulasi langsung via pointer
+}</code></pre>
+            </div>
+
+            <div class="col-span-6 flex flex-col gap-4">
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Output 4 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Output Menu 3 — Pencarian Berdasarkan NRP / Nama</div>
+                    <div class="text-xs text-blue-700 font-semibold mt-2">Klik untuk menyisipkan gambar</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Output 5 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Output Menu 4 &amp; Menu 5 — Ubah Data &amp; Hapus Data</div>
+                    <div class="text-xs text-blue-700 font-semibold mt-2">Klik untuk menyisipkan gambar</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 16</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 17: MODUL 2 PROSES SELEKSI ==================== -->
+    <section class="slide" data-title="Implementasi Modul 2 (Proses Seleksi)">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">07 • Bedah Kode &amp; Output</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Modul 2 — Evaluasi Kriteria Seleksi (<code class="text-2xl text-blue-900">periksaSeleksi</code>)</h2>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto items-stretch">
+            <div class="col-span-6 bg-slate-900 text-slate-100 rounded-xl p-5 flex flex-col justify-center">
+                <pre class="text-sm leading-relaxed overflow-x-auto"><code>void periksaSeleksi(Mahasiswa *m, const Kriteria *k) {
+    char buf[128], gajiMhs[24], gajiMax[24];
+    m->hasil.alasan[0] = '\0';
+
+    if (!cekIPK(m, k)) {
+        sprintf(buf, "IPK %.2f di bawah minimum %.2f", m->ipk, k->ipkMin);
+        strcat(m->hasil.alasan, buf);
+    }
+    if (!cekSemester(m, k)) {
+        if (m->hasil.alasan[0] != '\0') strcat(m->hasil.alasan, "; ");
+        sprintf(buf, "Semester %d belum mencapai %d", m->semester, k->semesterMin);
+        strcat(m->hasil.alasan, buf);
+    }
+    if (!cekPenghasilan(m, k)) {
+        if (m->hasil.alasan[0] != '\0') strcat(m->hasil.alasan, "; ");
+        rupiah(m->pendukung.penghasilan, gajiMhs);
+        rupiah(k->penghasilanMax, gajiMax);
+        sprintf(buf, "Penghasilan %s melebihi batas %s", gajiMhs, gajiMax);
+        strcat(m->hasil.alasan, buf);
+    }
+    m->hasil.diproses = 1;
+    m->hasil.memenuhi = (m->hasil.alasan[0] == '\0');
+    if (m->hasil.memenuhi) strcpy(m->hasil.alasan, "Memenuhi semua kriteria.");
+}</code></pre>
+            </div>
+
+            <div class="col-span-6 flex flex-col justify-between gap-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <h3 class="text-base font-bold text-slate-900 mb-1">Peningkatan dari Mini Project 1 (UTS)</h3>
+                    <p class="text-base text-slate-600">
+                        Jika mahasiswa melanggar lebih dari satu syarat sekaligus, fungsi menggabungkan seluruh alasan menggunakan <code class="text-sm">strcat()</code> agar hasil evaluasi informatif.
+                    </p>
+                </div>
+
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Output 6 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Output Menu 6 — Hasil Proses Seleksi Seluruh Mahasiswa</div>
+                    <div class="text-xs text-blue-700 font-semibold mt-3">Klik kotak ini untuk menyisipkan gambar screenshot</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 17</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 18: MODUL 3 SIMPAN & BACA FILE ==================== -->
+    <section class="slide" data-title="Implementasi Modul 3 (Operasi File)">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">07 • Bedah Kode &amp; Output</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Modul 3 — Simpan &amp; Baca File (<code class="text-2xl text-teal-700">simpanKeFile</code> &amp; <code class="text-2xl text-teal-700">bacaDariFile</code>)</h2>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto items-stretch">
+            <div class="col-span-6 bg-slate-900 text-slate-100 rounded-xl p-5 flex flex-col justify-center">
+                <pre class="text-sm leading-relaxed overflow-x-auto"><code>int simpanKeFile(const Mahasiswa *data, int jumlah, const Kriteria *k) {
+    FILE *fileData = fopen(FILE_DATA, "w");
+    FILE *fileHasil = fopen(FILE_HASIL, "w");
+    if (!fileData || !fileHasil) return 0;
+
+    fprintf(fileData, "# NRP|NAMA|SEMESTER|IPK|PENGHASILAN|TANGGUNGAN\n");
+    fprintf(fileHasil, "KRITERIA|%.2f|%d|%ld\n",
+            k->ipkMin, k->semesterMin, k->penghasilanMax);
+
+    for (const Mahasiswa *p = data; p < data + jumlah; p++) {
+        fprintf(fileData, "%s|%s|%d|%.2f|%ld|%d\n",
+                p->nrp, p->nama, p->semester, p->ipk,
+                p->pendukung.penghasilan, p->pendukung.tanggungan);
+        fprintf(fileHasil, "%s|%d|%d|%s\n",
+                p->nrp, p->hasil.diproses, p->hasil.memenuhi, p->hasil.alasan);
+    }
+    fclose(fileData);
+    fclose(fileHasil);
+    return 1;
+}</code></pre>
+            </div>
+
+            <div class="col-span-6 flex flex-col gap-4">
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Output 7 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Output Terminal Menu 7 (Simpan) &amp; Menu 8 (Baca Data)</div>
+                    <div class="text-xs text-blue-700 font-semibold mt-2">Klik untuk menyisipkan gambar</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Output 8 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Isi File <code class="text-xs">data_mahasiswa.txt</code> &amp; <code class="text-xs">hasil_seleksi.txt</code></div>
+                    <div class="text-xs text-blue-700 font-semibold mt-2">Klik untuk menyisipkan gambar</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 18</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 19: MODUL 3 LAPORAN REKAPITULASI ==================== -->
+    <section class="slide" data-title="Implementasi Modul 3 (Laporan)">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">07 • Bedah Kode &amp; Output</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Modul 3 — Laporan Rekapitulasi (<code class="text-2xl text-teal-700">tulisLaporan</code>)</h2>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 my-auto items-stretch">
+            <div class="col-span-6 bg-slate-900 text-slate-100 rounded-xl p-5 flex flex-col justify-center">
+                <pre class="text-sm leading-relaxed overflow-x-auto"><code>void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
+    Rekap r = hitungRekap(data, jumlah);
+    fprintf(out, "Rekapitulasi\n");
+    fprintf(out, "  Total mahasiswa   : %d\n", r.total);
+    fprintf(out, "  Memenuhi kriteria : %d (%.1f%%)\n",
+            r.memenuhi, 100.0 * r.memenuhi / r.total);
+    fprintf(out, "  Tidak memenuhi    : %d (%.1f%%)\n",
+            r.tidak, 100.0 * r.tidak / r.total);
+
+    // Menyaring & mengurutkan penerima beasiswa via pointer
+    Mahasiswa *lolos[MAKS];
+    int n = 0;
+    for (Mahasiswa *p = data; p < data + jumlah; p++)
+        if (p->hasil.diproses && p->hasil.memenuhi) lolos[n++] = p;
+    urutkanIPK(lolos, n);
+
+    for (int i = 0; i < n; i++)
+        fprintf(out, "  %2d. %-11s%-20sIPK %.2f\n",
+                i + 1, lolos[i]->nrp, lolos[i]->nama, lolos[i]->ipk);
+}</code></pre>
+            </div>
+
+            <div class="col-span-6 flex flex-col justify-between gap-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <h3 class="text-base font-bold text-slate-900 mb-1">Satu Fungsi untuk Layar &amp; File</h3>
+                    <p class="text-base text-slate-600">
+                        Parameter <code class="text-sm">FILE *out</code> memungkinkan fungsi yang sama mencetak laporan langsung ke layar (<code class="text-sm">stdout</code>) maupun menyimpannya ke <code class="text-sm">laporan_seleksi.txt</code>.
+                    </p>
+                </div>
+
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Output 9 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Output Menu 9 — Laporan Rekapitulasi &amp; Isi <code class="text-xs">laporan_seleksi.txt</code></div>
+                    <div class="text-xs text-blue-700 font-semibold mt-3">Klik kotak ini untuk menyisipkan gambar screenshot</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 19</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 20: PENGUJIAN SKENARIO 1 & 2 ==================== -->
+    <section class="slide" data-title="Pengujian Skenario 1 & 2">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">08 • Hasil Pengujian Modul</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Pengujian Skenario 1 &amp; Skenario 2</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-7 my-auto h-[500px]">
+            <!-- Skenario 1 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col gap-4">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-md bg-blue-900 text-white text-sm font-bold">Skenario 1</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold">Status: Berhasil</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3">Menyimpan Data ke File</h3>
+                    <p class="text-base text-slate-600 mt-1 leading-relaxed">
+                        Menjalankan <strong>Menu 7</strong> untuk menulis 10 record mahasiswa ke <code class="text-sm">data_mahasiswa.txt</code> dan status kelulusan ke <code class="text-sm">hasil_seleksi.txt</code> dengan pemisah <code class="text-sm">|</code>.
+                    </p>
+                </div>
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Skenario 1 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Terminal Simpan Data &amp; Isi <code class="text-xs">data_mahasiswa.txt</code></div>
+                    <div class="text-xs text-blue-700 font-semibold mt-2">Klik untuk menyisipkan gambar</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+            </div>
+
+            <!-- Skenario 2 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col gap-4">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-md bg-teal-700 text-white text-sm font-bold">Skenario 2</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold">Status: Berhasil</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3">Membaca Data dari File</h3>
+                    <p class="text-base text-slate-600 mt-1 leading-relaxed">
+                        Menjalankan <strong>Menu 8</strong> untuk memuat kembali seluruh record dari <code class="text-sm">data_mahasiswa.txt</code> dan mencocokkan status seleksi dari <code class="text-sm">hasil_seleksi.txt</code> ke array struct.
+                    </p>
+                </div>
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Skenario 2 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Output Terminal Menu 8 (10 Data &amp; 10 Hasil Terbaca)</div>
+                    <div class="text-xs text-blue-700 font-semibold mt-2">Klik untuk menyisipkan gambar</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 20</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 21: PENGUJIAN SKENARIO 3 & 4 ==================== -->
+    <section class="slide" data-title="Pengujian Skenario 3 & 4">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">08 • Hasil Pengujian Modul</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Pengujian Skenario 3 &amp; Skenario 4</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-7 my-auto h-[500px]">
+            <!-- Skenario 3 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col gap-4">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-md bg-amber-700 text-white text-sm font-bold">Skenario 3</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold">Status: Berhasil</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3">Membaca File yang Tidak Tersedia</h3>
+                    <p class="text-base text-slate-600 mt-1 leading-relaxed">
+                        Saat <code class="text-sm">data_mahasiswa.txt</code> belum ada di folder, program tidak <em>crash</em>, otomatis memuat 10 data contoh saat <em>startup</em>, dan memberi peringatan jelas saat <strong>Menu 8</strong> dipilih.
+                    </p>
+                </div>
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Skenario 3 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Pesan Peringatan File Tidak Ditemukan</div>
+                    <div class="text-xs text-blue-700 font-semibold mt-2">Klik untuk menyisipkan gambar</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+            </div>
+
+            <!-- Skenario 4 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col gap-4">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-md bg-blue-900 text-white text-sm font-bold">Skenario 4</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold">Status: Berhasil</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3">Mencari Data &amp; Validasi Input</h3>
+                    <p class="text-base text-slate-600 mt-1 leading-relaxed">
+                        Pencarian berdasarkan NRP (<code class="text-sm">strcmp</code>) maupun kata kunci nama (<code class="text-sm">strstr</code>) menemukan pointer data yang tepat serta menolak input NRP duplikat atau karakter tidak valid.
+                    </p>
+                </div>
+                <div class="ss-box flex-1" onclick="triggerUpload(this)">
+                    <div class="text-base font-bold text-slate-700">[ Ruang Screenshot Skenario 4 ]</div>
+                    <div class="text-sm text-slate-500 mt-1">Hasil Pencarian NRP / Nama pada Menu 3</div>
+                    <div class="text-xs text-blue-700 font-semibold mt-2">Klik untuk menyisipkan gambar</div>
+                    <span class="ss-change-btn">Ganti Gambar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 21</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 22: PENGUJIAN SKENARIO 5 ==================== -->
+    <section class="slide" data-title="Pengujian Skenario 5">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">08 • Hasil Pengujian Modul</div>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Pengujian Skenario 5 — Menampilkan &amp; Menyimpan Laporan</h2>
+        </div>
+
+        <div class="grid grid-cols-12 gap-7 my-auto h-[500px]">
+            <div class="col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-md bg-teal-700 text-white text-sm font-bold">Skenario 5</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold">Status: Berhasil</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mt-3">Laporan Rekapitulasi Seleksi</h3>
+                    <p class="text-base text-slate-600 mt-2 leading-relaxed">
+                        Menjalankan <strong>Menu 9</strong> menghasilkan rekapitulasi akurat dari 10 data uji:
+                    </p>
+                    <ul class="mt-3 space-y-2 text-base text-slate-700 list-disc pl-5">
+                        <li><strong>Memenuhi Kriteria:</strong> 4 mahasiswa (40.0%)</li>
+                        <li><strong>Tidak Memenuhi:</strong> 6 mahasiswa (60.0%)</li>
+                        <li><strong>IPK Rata-rata / Ekstrem:</strong> 3.22 (Maks 3.85, Min 2.50)</li>
+                        <li><strong>Daftar Lolos Terurut IPK:</strong> Andi (3.75), Fajar (3.60), Siti (3.20), Budi (3.00).</li>
+                        <li>Tersimpan ke <code class="text-sm">laporan_seleksi.txt</code> (31 baris).</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-slate-200 text-sm font-semibold text-teal-800">
+                    Seluruh 5 Skenario Pengujian Terverifikasi Berhasil
+                </div>
+            </div>
+
+            <div class="col-span-7 ss-box h-full" onclick="triggerUpload(this)">
+                <div class="text-lg font-bold text-slate-700">[ Ruang Screenshot Skenario 5 ]</div>
+                <div class="text-base text-slate-500 mt-2">Output Lengkap Laporan Rekapitulasi di Terminal &amp; File <code class="text-sm">laporan_seleksi.txt</code></div>
+                <div class="text-sm text-blue-700 font-semibold mt-4">Klik kotak ini untuk menyisipkan gambar screenshot</div>
+                <span class="ss-change-btn">Ganti Gambar</span>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 22</span>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 23: KESIMPULAN & PENUTUP ==================== -->
+    <section class="slide" data-title="Kesimpulan & Penutup">
+        <div>
+            <div class="text-sm font-bold uppercase tracking-wider text-teal-700">09 • Penutup</div>
+            <h2 class="text-4xl font-extrabold text-slate-900 mt-1">Kesimpulan &amp; Penutup</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 my-auto">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-7">
+                <h3 class="text-2xl font-bold text-blue-900 mb-3">Kesimpulan</h3>
+                <p class="text-xl text-slate-700 leading-relaxed">
+                    Program <strong>Sistem Seleksi Beasiswa</strong> telah berhasil dikembangkan dari Mini Project 1 menjadi aplikasi manajemen seleksi yang terintegrasi dalam bahasa C. Penerapan <strong>Array, String, Pointer, Struct bersarang, dan Operasi File</strong> (<code class="text-base">data_mahasiswa.txt</code>, <code class="text-base">hasil_seleksi.txt</code>, <code class="text-base">laporan_seleksi.txt</code>, dan <code class="text-base">log_aktivitas.txt</code>) berjalan dengan baik dan lolos seluruh skenario pengujian.
+                </p>
+            </div>
+
+            <div class="bg-slate-900 text-white rounded-xl p-8 flex items-center justify-between">
+                <div>
+                    <h3 class="text-3xl font-extrabold tracking-tight">Terima Kasih</h3>
+                    <p class="text-lg text-slate-300 mt-2">
+                        Semoga presentasi dan program ini bermanfaat. Kami persilakan apabila ada pertanyaan atau masukan.
+                    </p>
+                    <p class="text-base text-teal-300 font-semibold mt-3">
+                        Wassalamualaikum Warahmatullahi Wabarakatuh
+                    </p>
+                </div>
+                <div class="text-right shrink-0 pl-8 border-l border-slate-700">
+                    <div class="text-sm uppercase tracking-wider text-slate-400">Disusun Oleh</div>
+                    <div class="text-xl font-bold mt-1">Kelompok 5</div>
+                    <div class="text-base text-slate-300">Kelas 1 TK-C — PENS</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between text-sm text-slate-400">
+            <span>Sistem Seleksi Beasiswa — Kelompok 5</span>
+            <span>Slide 23</span>
+        </div>
+    </section>
+
+</main>
+
+<!-- Floating Navigation & Export Bar (Hidden on Print) -->
+<nav class="no-print fixed bottom-0 left-0 right-0 h-14 bg-slate-900/95 backdrop-blur border-t border-slate-700 text-white px-4 flex items-center justify-between z-50">
+    <div class="flex items-center gap-2">
+        <button onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold transition">
+            ← Sebelumnya
+        </button>
+        <span id="slideCounter" class="text-sm font-mono px-3 text-slate-300">1 / 23</span>
+        <button onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold transition">
+            Berikutnya →
+        </button>
+        <select id="slideSelect" onchange="goToSlide(this.value)" class="ml-2 bg-slate-800 border border-slate-700 text-sm rounded-lg px-2.5 py-1.5 text-slate-200 max-w-[240px]">
+        </select>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <button id="toggleModeBtn" onclick="toggleMode()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium transition">
+            Lihat Semua Slide
+        </button>
+        <button onclick="toggleFullscreen()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium transition">
+            Fullscreen
+        </button>
+        <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-sm font-bold transition shadow">
+            Simpan PDF (16:9)
+        </button>
+    </div>
+</nav>
+
+<script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const slideSelect = document.getElementById('slideSelect');
+    const slideCounter = document.getElementById('slideCounter');
+    const fileInput = document.getElementById('ssFileInput');
+    let currentIdx = 0;
+    let isSingleMode = true;
+    let activeBox = null;
+
+    // Populate slide selector dropdown
+    slides.forEach((slide, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `Slide ${idx + 1}: ${slide.dataset.title || ''}`;
+        slideSelect.appendChild(opt);
+    });
+
+    function scaleSingleSlide() {
+        if (!isSingleMode) {
+            slides.forEach(s => s.style.transform = 'none');
+            return;
+        }
+        const availW = window.innerWidth - 32;
+        const availH = window.innerHeight - 80;
+        const scale = Math.min(availW / 1280, availH / 720, 1.15);
+        const activeSlide = slides[currentIdx];
+        if (activeSlide) {
+            activeSlide.style.transform = `scale(${scale})`;
+        }
+    }
+
+    function updateSlideView() {
+        slides.forEach((s, i) => {
+            s.classList.toggle('active', i === currentIdx);
+        });
+        slideCounter.textContent = `${currentIdx + 1} / ${slides.length}`;
+        slideSelect.value = currentIdx;
+        scaleSingleSlide();
+    }
+
+    function nextSlide() {
+        if (currentIdx < slides.length - 1) {
+            currentIdx++;
+            updateSlideView();
+        }
+    }
+
+    function prevSlide() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            updateSlideView();
+        }
+    }
+
+    function goToSlide(idx) {
+        currentIdx = parseInt(idx, 10) || 0;
+        updateSlideView();
+        if (!isSingleMode) {
+            slides[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    function toggleMode() {
+        isSingleMode = !isSingleMode;
+        document.body.classList.toggle('mode-single', isSingleMode);
+        document.getElementById('toggleModeBtn').textContent = isSingleMode ? 'Lihat Semua Slide' : 'Mode Slide Tunggal';
+        updateSlideView();
+    }
+
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+            document.exitFullscreen().catch(() => {});
+        }
+    }
+
+    // Click-to-upload screenshot into placeholder boxes
+    function triggerUpload(box) {
+        activeBox = box;
+        fileInput.value = '';
+        fileInput.click();
+    }
+
+    fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || !activeBox) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            activeBox.classList.add('has-image');
+            activeBox.innerHTML = `
+                <img src="${ev.target.result}" alt="Screenshot Output">
+                <span class="ss-change-btn">Ganti Gambar</span>
+            `;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (!isSingleMode) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+            e.preventDefault();
+            nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault();
+            prevSlide();
+        }
+    });
+
+    window.addEventListener('resize', scaleSingleSlide);
+    window.onload = updateSlideView;
+</script>
+</body>
+</html>

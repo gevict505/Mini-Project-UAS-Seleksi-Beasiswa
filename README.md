@@ -3,9 +3,9 @@
 Program CLI berbasis bahasa C untuk mengelola data pendaftaran dan proses seleksi beasiswa mahasiswa. Dibuat sebagai pengembangan dari Mini Project 1 untuk memenuhi tugas mata kuliah Pemrograman (Kelas TKC 2026 - PENS).
 
 ## Anggota Kelompok 5
-- Mahasiswa 1: [Isi Nama] - [Isi NRP]
-- Mahasiswa 2: [Isi Nama] - [Isi NRP]
-- Mahasiswa 3: Glen Victory Sihombing - 3226600070
+- Mahasiswa 1: Muhammad Arsya Arthareza
+- Mahasiswa 2: Habib Al Habsy Harahap
+- Mahasiswa 3: Glen Victory Sihombing
 
 ## Fitur Program
 - **Manajemen Data (CRUD):** Tambah, tampilkan (urut input atau IPK tertinggi), cari berdasarkan NRP/nama, ubah, dan hapus data mahasiswa.
@@ -30,3 +30,5 @@ gcc -Wall -Wextra -o beasiswa beasiswa.c
 - `hasil_seleksi.txt` : Penyimpanan parameter kriteria dan status hasil seleksi.
 - `laporan_seleksi.txt` : Output laporan rekapitulasi seleksi.
 - `log_aktivitas.txt` : Catatan waktu aktivitas pengguna selama program berjalan.
+
+`*i made all of this myself :/)*`

@@ -31,4 +31,4 @@ gcc -Wall -Wextra -o beasiswa beasiswa.c
 - `laporan_seleksi.txt` : Output laporan rekapitulasi seleksi.
 - `log_aktivitas.txt` : Catatan waktu aktivitas pengguna selama program berjalan.
 
-*`i made all of this myself :/)`*
+*`i made all of this myself hehe`*

@@ -1,14 +1,12 @@
 /*
- * MINI PROJECT 2 (UAS) - SISTEM SELEKSI BEASISWA (BAHASA C)
- * Kelompok 5 - Pemrograman, PENS 2026
- * Materi: Array, String, Pointer, Struct, dan Operasi File (FILE*)
- *
- * Pembagian Modul:
- *   MODUL 1 - Data mahasiswa & pengelolaan pendaftaran (input, validasi, string)
- *   MODUL 2 - Proses & perhitungan seleksi (cek kriteria, pencarian, ubah via pointer)
- *   MODUL 3 - Penyimpanan & laporan seleksi (operasi file, laporan, rekap)
- *
- * Kompilasi : gcc -Wall -Wextra -o beasiswa beasiswa.c
+MINI PROJECT 2 (UAS) - SISTEM SELEKSI BEASISWA (BAHASA C)
+Kelompok 5 - Pemrograman, PENS 2026
+Materi: Array, String, Pointer, Struct, dan Operasi File (FILE*)
+ 
+Pembagian Modul:
+MODUL 1 - Data mahasiswa & pengelolaan pendaftaran (input, validasi, string)
+MODUL 2 - Proses & perhitungan seleksi (cek kriteria, pencarian, mengubah via pointer)
+MODUL 3 - Penyimpanan & laporan seleksi (operasi file, laporan, rekap)
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -16,7 +14,7 @@
 #include <ctype.h>
 #include <time.h>
 
-/* ===================== KONSTANTA ===================== */
+/* KONSTANTA */
 #define MAKS 100
 #define SEMESTER_MAKS 14
 #define TANGGUNGAN_MAKS 15
@@ -27,7 +25,7 @@
 #define FILE_LAPORAN "laporan_seleksi.txt"
 #define FILE_LOG "log_aktivitas.txt"
 
-/* ===================== STRUCT ===================== */
+/* STRUCT  */
 typedef struct {
     long penghasilan;
     int tanggungan;
@@ -61,7 +59,7 @@ typedef struct {
     int belum;
 } Rekap;
 
-/* ===================== PROTOTYPE ===================== */
+/* PROTOTYPE */
 void trim(char *s);
 void hurufKecil(char *dst, const char *src);
 void formatNama(char *s);
@@ -111,9 +109,7 @@ Rekap hitungRekap(const Mahasiswa *data, int jumlah);
 void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k);
 void menuLaporan(Mahasiswa *data, int jumlah, const Kriteria *k);
 
-/* ===================================================== */
 /*                 FUNGSI STRING DAN INPUT               */
-/* ===================================================== */
 
 void trim(char *s) {
     char *awal = s;
@@ -291,9 +287,7 @@ void bacaNama(const char *prompt, int bolehKosong, char *outNama) {
     }
 }
 
-/* ===================================================== */
 /*   MODUL 1 - DATA MAHASISWA DAN PENGELOLAAN PENDAFTARAN */
-/* ===================================================== */
 
 void resetHasil(Mahasiswa *m) {
     m->hasil.diproses = 0;
@@ -395,9 +389,7 @@ void menuTampil(Mahasiswa *data, int jumlah) {
     printf("\nTotal: %d mahasiswa\n", jumlah);
 }
 
-/* ===================================================== */
 /*      MODUL 2 - PROSES DAN PERHITUNGAN SELEKSI         */
-/* ===================================================== */
 
 Mahasiswa *cariNRP(Mahasiswa *data, int jumlah, const char *nrp) {
     for (Mahasiswa *p = data; p < data + jumlah; p++) {
@@ -621,9 +613,7 @@ int menuProses(Mahasiswa *data, int jumlah, Kriteria *k) {
     return 1;
 }
 
-/* ===================================================== */
 /*       MODUL 3 - PENYIMPANAN DAN LAPORAN SELEKSI       */
-/* ===================================================== */
 
 void catatLog(const char *aksi) {
     FILE *log = fopen(FILE_LOG, "a");
@@ -859,9 +849,7 @@ void menuLaporan(Mahasiswa *data, int jumlah, const Kriteria *k) {
     }
 }
 
-/* ===================================================== */
 /*                       PROGRAM UTAMA                   */
-/* ===================================================== */
 
 void tampilMenu(int jumlah, int belumDisimpan) {
     printf("\n==================================================\n");

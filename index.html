@@ -1,490 +1,513 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Presentasi Sistem Seleksi Beasiswa - Kelompok 5 (1-TKC)</title>
-<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
-<style>
-  :root {
-    --bg: #f4f6f9;
-    --surface: #ffffff;
-    --primary: #1e3a8a;
-    --primary-light: #eff6ff;
-    --accent: #0284c7;
-    --canva: #7c3aed;
-    --pptx: #d97706;
-    --text: #0f172a;
-    --muted: #475569;
-    --border: #cbd5e1;
-    --code-bg: #0f172a;
-    --code-fg: #e2e8f0;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
-
-  /* Toolbar Atas */
-  .toolbar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: #0f172a;
-    color: #fff;
-    padding: 10px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-  }
-
-  .toolbar-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .toolbar-badge {
-    background: var(--accent);
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-  }
-
-  .toolbar-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .btn {
-    border: none;
-    border-radius: 6px;
-    padding: 8px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: opacity 0.15s, transform 0.1s;
-    color: #fff;
-  }
-
-  .btn:hover { opacity: 0.92; }
-  .btn:active { transform: scale(0.98); }
-  .btn-nav { background: #334155; }
-  .btn-fs { background: #0284c7; }
-  .btn-pdf { background: #059669; }
-  .btn-pptx { background: var(--pptx); }
-  .btn-canva { background: var(--canva); }
-
-  /* Wadah Slide 16:9 */
-  .deck {
-    max-width: 1280px;
-    margin: 24px auto;
-    padding: 0 16px 48px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .slide {
-    background: var(--surface);
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    min-height: 640px;
-    border-radius: 12px;
-    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
-    border: 1px solid #e2e8f0;
-    padding: 36px 48px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .slide::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 6px;
-    background: linear-gradient(90deg, var(--primary), var(--accent));
-  }
-
-  .slide-header {
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 12px;
-    margin-bottom: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-  }
-
-  .slide-tag {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-
-  .slide-title {
-    font-size: 28px;
-    font-weight: 800;
-    color: var(--primary);
-    line-height: 1.2;
-  }
-
-  .slide-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 16px;
-    overflow: hidden;
-  }
-
-  .slide-footer {
-    border-top: 1px solid #e2e8f0;
-    padding-top: 10px;
-    margin-top: 12px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  /* Cover Slide */
-  .slide-cover {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0369a1 100%);
-    color: #fff;
-    text-align: center;
-    justify-content: center;
-    align-items: center;
-  }
-  .slide-cover::before { display: none; }
-  .cover-pill {
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.28);
-    padding: 6px 18px;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    margin-bottom: 20px;
-  }
-  .cover-title {
-    font-size: 48px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 14px;
-  }
-  .cover-sub {
-    font-size: 22px;
-    color: #bae6fd;
-    margin-bottom: 28px;
-    font-weight: 500;
-  }
-  .cover-meta {
-    font-size: 17px;
-    color: #e2e8f0;
-    line-height: 1.7;
-  }
-
-  /* Grid & Cards */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    height: 100%;
-    align-items: stretch;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    height: 100%;
-  }
-
-  .grid-code {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 20px;
-    height: 100%;
-    align-items: stretch;
-  }
-
-  .card {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .card h3 {
-    font-size: 19px;
-    color: var(--primary);
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 6px;
-  }
-
-  ul.clean-list, ol.clean-list {
-    padding-left: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 17px;
-  }
-
-  ul.clean-list li strong, ol.clean-list li strong {
-    color: var(--primary);
-  }
-
-  /* Tables */
-  table.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-  }
-
-  table.data-table th {
-    background: var(--primary);
-    color: #fff;
-    text-align: left;
-    padding: 10px 12px;
-    font-weight: 600;
-  }
-
-  table.data-table td {
-    padding: 8px 12px;
-    border-bottom: 1px solid #cbd5e1;
-    vertical-align: top;
-  }
-
-  table.data-table tr:nth-child(even) td {
-    background: #f8fafc;
-  }
-
-  /* Code Blocks */
-  pre.code-block {
-    background: var(--code-bg);
-    color: var(--code-fg);
-    padding: 14px 16px;
-    border-radius: 8px;
-    font-family: 'Consolas', 'Fira Code', monospace;
-    font-size: 12.5px;
-    line-height: 1.42;
-    overflow: auto;
-    white-space: pre;
-    height: 100%;
-  }
-
-  /* Screenshot Upload Box */
-  .ss-box {
-    border: 2px dashed #64748b;
-    border-radius: 10px;
-    background: #f1f5f9;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 14px;
-    cursor: pointer;
-    position: relative;
-    min-height: 180px;
-    height: 100%;
-    transition: border-color 0.15s, background 0.15s;
-  }
-
-  .ss-box:hover {
-    border-color: var(--accent);
-    background: #e0f2fe;
-  }
-
-  .ss-box input[type="file"] {
-    display: none;
-  }
-
-  .ss-placeholder {
-    color: #475569;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .ss-placeholder span {
-    display: block;
-    font-size: 12px;
-    font-weight: 400;
-    color: #64748b;
-    margin-top: 4px;
-  }
-
-  .ss-box img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    border-radius: 6px;
-  }
-
-  /* SVG Flowchart Container */
-  .svg-wrap {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 8px;
-  }
-
-  .svg-wrap svg {
-    width: 100%;
-    height: 100%;
-    max-height: 450px;
-  }
-
-  /* Modal & Loading Overlay */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.72);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-    padding: 20px;
-  }
-
-  .overlay.active { display: flex; }
-
-  .modal-card {
-    background: #fff;
-    color: var(--text);
-    max-width: 540px;
-    width: 100%;
-    border-radius: 12px;
-    padding: 28px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-  }
-
-  .modal-card h2 {
-    color: var(--primary);
-    margin-bottom: 12px;
-    font-size: 22px;
-  }
-
-  .modal-card p, .modal-card li {
-    font-size: 15px;
-    color: #334155;
-    margin-bottom: 10px;
-  }
-
-  .modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 20px;
-  }
-
-  /* Print / PDF 16:9 */
-  @media print {
-    @page { size: 13.333in 7.5in; margin: 0; }
-    body { background: #fff; }
-    .toolbar, .overlay { display: none !important; }
-    .deck { max-width: none; margin: 0; padding: 0; gap: 0; }
-    .slide {
-      width: 13.333in;
-      height: 7.5in;
-      border-radius: 0;
-      box-shadow: none;
-      border: none;
-      page-break-after: always;
-      break-after: page;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentasi Mini Project UAS — Sistem Seleksi Beasiswa (Kelompok 5)</title>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --bg: #e2e8f0;
     }
-    .ss-box { border-style: solid; border-color: #cbd5e1; }
-  }
-</style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: 68px;
+      padding-bottom: 40px;
+    }
+
+    /* TOOLBAR NAVIGASI & EKSPOR */
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      gap: 10px;
+    }
+
+    .toolbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-nav {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .btn-danger {
+      background: #991b1b;
+      color: #fff;
+    }
+
+    .btn-print {
+      background: #059669;
+      color: #fff;
+    }
+
+    .btn-pptx {
+      background: #d97706;
+      color: #fff;
+    }
+
+    .btn-canva {
+      background: linear-gradient(135deg, #00c4cc, #7d2ae8);
+      color: #fff;
+    }
+
+    /* KONTAINER SLIDE 16:9 */
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 0 16px;
+    }
+
+    .slide {
+      width: 1120px;
+      height: 630px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 40px 20px;
+      position: relative;
+      overflow: hidden;
+      border-top: 6px solid var(--primary);
+    }
+
+    /* SLIDE COVER & PENUTUP */
+    .slide-cover {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-top: none;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 48px 64px;
+    }
+
+    .cover-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(186, 230, 253, 0.45);
+      color: #bae6fd;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 22px;
+    }
+
+    .cover-title {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .cover-sub {
+      font-size: 20px;
+      color: #e0f2fe;
+      max-width: 840px;
+      line-height: 1.45;
+      margin-bottom: 28px;
+    }
+
+    .cover-meta {
+      font-size: 15.5px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      line-height: 1.5;
+    }
+
+    /* HEADER & FOOTER SLIDE KONTEN */
+    .slide-header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .slide-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .slide-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .slide-footer {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* GRID & CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      height: 100%;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      height: 100%;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    ul.clean-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    /* TABEL DATA */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    table.data-table th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+
+    table.data-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    code {
+      font-family: Consolas, 'Fira Code', monospace;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+
+    /* SVG FLOWCHART CONTAINER */
+    .svg-wrap {
+      width: 100%;
+      height: 100%;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      max-height: 455px;
+    }
+
+    /* CODE & SCREENSHOT GRID */
+    .grid-code {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 16px;
+      height: 100%;
+      align-items: stretch;
+    }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: Consolas, 'Fira Code', monospace;
+      font-size: 11.1px;
+      line-height: 1.34;
+      padding: 12px 14px;
+      border-radius: 10px;
+      overflow: auto;
+      margin: 0;
+      border: 1px solid #334155;
+    }
+
+    .ss-box {
+      background: #f1f5f9;
+      border: 2px dashed #64748b;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      min-height: 190px;
+      flex: 1;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .ss-box:hover {
+      border-color: var(--accent);
+      background: #e0f2fe;
+    }
+
+    .ss-box input[type="file"] {
+      display: none;
+    }
+
+    .ss-placeholder {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ss-placeholder span {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #64748b;
+    }
+
+    .ss-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    /* MODAL OVERLAY */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 540px;
+      width: 100%;
+      padding: 26px 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      line-height: 1.55;
+    }
+
+    .modal-card h2 {
+      color: var(--primary);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* MODE CETAK / SIMPAN PDF */
+    @media print {
+      @page {
+        size: 1120px 630px;
+        margin: 0;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar, .overlay {
+        display: none !important;
+      }
+      .deck {
+        gap: 0;
+        padding: 0;
+      }
+      .slide {
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
 </head>
 <body>
 
+<!-- TOOLBAR ATAS -->
 <div class="toolbar">
-  <div class="toolbar-left">
-    <span class="toolbar-badge">Kelompok 5 • 1-TKC</span>
-    <span>Sistem Seleksi Beasiswa (Mini Project 2)</span>
-  </div>
+  <div class="toolbar-title">📑 Presentasi Mini Project UAS — Kelompok 5 (1-TKC)</div>
   <div class="toolbar-actions">
-    <button class="btn btn-nav" onclick="geserSlide(-1)">◀ Sebelumnya</button>
-    <button class="btn btn-nav" onclick="geserSlide(1)">Berikutnya ▶</button>
-    <button class="btn btn-fs" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-    <button class="btn btn-pdf" onclick="window.print()">📄 Simpan PDF (16:9)</button>
-    <button class="btn btn-pptx" onclick="eksporKePPTX(false)">📊 Ekspor PPTX</button>
+    <button class="btn btn-nav" onclick="geserSlide(-1)">← Sebelumnya</button>
+    <button class="btn btn-nav" onclick="geserSlide(1)">Berikutnya →</button>
+    <button class="btn btn-nav" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    <button class="btn btn-danger" onclick="hapusSemuaGambar()">🗑 Reset Gambar</button>
+    <button class="btn btn-print" onclick="window.print()">🖨 Cetak / PDF</button>
+    <button class="btn btn-pptx" onclick="eksporKePPTX(false)">📊 Unduh PPTX</button>
     <button class="btn btn-canva" onclick="eksporKePPTX(true)">🎨 Buka di Canva</button>
   </div>
 </div>
 
-<div class="deck" id="deck">
+<div class="deck">
 
   <!-- SLIDE 1: COVER -->
   <section class="slide slide-cover" data-type="cover">
-    <div class="cover-pill">TUGAS LANJUTAN DARI MINI PROJECT 1 UTS • PEMROGRAMAN C</div>
-    <h1 class="cover-title">SISTEM SELEKSI BEASISWA</h1>
-    <div class="cover-sub">Pengembangan Program C Menggunakan Array, String, Pointer, Struct, dan Operasi File</div>
+    <div class="cover-pill">MINI PROJECT UAS • PEMROGRAMAN DASAR (BAHASA C)</div>
+    <h1 class="cover-title">Sistem Seleksi Beasiswa Mahasiswa</h1>
+    <div class="cover-sub">
+      Aplikasi Manajemen Pendaftaran, Evaluasi Kelayakan Otomatis, dan Pelaporan Rekapitulasi Berbasis CLI (<code>beasiswa.c</code>)
+    </div>
     <div class="cover-meta">
-      <strong>Kelompok 5 — Kelas 1-TKC</strong><br>
-      Program Studi Sarjana Terapan Teknik Komputer<br>
+      <strong>Kelompok 5 — Kelas 1 Teknik Komputer C (1-TKC)</strong><br>
+      Habib Al Habsy Harahap (3226600078) • Muhammad Asrya Arthareza (3226600061) • Glen Victory Sihombing (3226600070)<br>
       Politeknik Elektronika Negeri Surabaya (PENS) • 2026
     </div>
   </section>
 
-  <!-- SLIDE 2: DESKRIPSI PERMASALAHAN -->
+  <!-- SLIDE 2: LATAR BELAKANG & TUJUAN -->
   <section class="slide" data-type="cards">
     <div class="slide-header">
       <div>
-        <div class="slide-tag">Latar Belakang</div>
-        <h2 class="slide-title">Deskripsi Permasalahan</h2>
+        <div class="slide-tag">Pendahuluan</div>
+        <h2 class="slide-title">Latar Belakang & Tujuan Pengembangan</h2>
       </div>
     </div>
     <div class="slide-body">
-      <div class="grid-3">
+      <div class="grid-2">
         <div class="card">
-          <h3>1. Permasalahan Latar Belakang</h3>
-          <ul class="clean-list">
-            <li>Proses seleksi berkas beasiswa secara manual memakan waktu lama dan rawan kesalahan evaluasi kriteria.</li>
-            <li>Pada Mini Project 1 (UTS), seluruh data mahasiswa langsung hilang saat program ditutup karena belum tersimpan ke file.</li>
+          <h3>Latar Belakang Masalah</h3>
+          <ul class="clean-list" style="font-size:15.5px;">
+            <li><strong>Verifikasi Manual Rawan Kesalahan:</strong> Pengecekan syarat IPK minimum, semester aktif, dan batas penghasilan orang tua secara manual memakan waktu serta rentan <em>human error</em>.</li>
+            <li><strong>Transparansi Alasan Penolakan:</strong> Pendaftar yang tidak lolos sering kali tidak mendapatkan rincian kriteria mana saja yang belum terpenuhi.</li>
+            <li><strong>Persistensi & Rekapitulasi Data:</strong> Dibutuhkan penyimpanan data ke file eksternal (<code>.txt</code>) agar data pendaftaran, hasil seleksi, dan statistik tidak hilang saat program ditutup.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>2. Masalah yang Diselesaikan</h3>
-          <ul class="clean-list">
-            <li>Validasi data pendaftar (NRP 10 digit unik, rentang semester, IPK, dan penghasilan orang tua).</li>
-            <li>Pencarian data cepat, pembaruan data via pointer, pencatatan seluruh alasan penolakan, serta penyimpanan permanen.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>3. Alasan Program Dibuat</h3>
-          <ul class="clean-list">
-            <li>Menghadirkan aplikasi seleksi beasiswa yang akurat, objektif, dan terintegrasi dalam bahasa C.</li>
-            <li>Menyediakan laporan rekapitulasi statistik dan daftar penerima lolos terurut IPK tertinggi secara otomatis.</li>
+          <h3>Tujuan Sistem</h3>
+          <ul class="clean-list" style="font-size:15.5px;">
+            <li><strong>Otomatisasi Evaluasi Kelayakan:</strong> Memproses kelayakan hingga 100 pendaftar sekaligus dan menggabungkan seluruh alasan ketidaklulusan secara akurat.</li>
+            <li><strong>Implementasi Konsep Inti Bahasa C:</strong> Mengintegrasikan <em>Array</em>, <em>String</em>, <em>Pointer</em>, <em>Struct Bersarang</em>, dan <em>Operasi File</em> dalam arsitektur modular 3 bagian.</li>
+            <li><strong>Pelaporan Statistik Instan:</strong> Menyajikan ringkasan kelulusan, IPK rata-rata/ekstrem, peringkat IPK tertinggi, dan log aktivitas secara otomatis.</li>
           </ul>
         </div>
       </div>
@@ -492,52 +515,108 @@
     <div class="slide-footer"><span>Sistem Seleksi Beasiswa — Kelompok 5 (1-TKC)</span><span>Slide 2 / 23</span></div>
   </section>
 
-  <!-- SLIDE 3: TUJUAN PROGRAM -->
-  <section class="slide" data-type="list">
-    <div class="slide-header">
-      <div>
-        <div class="slide-tag">Target Pengembangan</div>
-        <h2 class="slide-title">Tujuan Program</h2>
-      </div>
-    </div>
-    <div class="slide-body">
-      <div class="card" style="justify-content:center; padding: 28px 36px;">
-        <ol class="clean-list" style="font-size: 19px; gap: 16px;">
-          <li><strong>Mengelola Data Pendaftaran Terstruktur:</strong> Menyimpan minimal 10 record mahasiswa lengkap dengan validasi NRP, nama, semester, IPK, penghasilan orang tua, dan jumlah tanggungan.</li>
-          <li><strong>Mengotomatiskan Proses Seleksi:</strong> Mengevaluasi kelayakan berdasarkan IPK minimum, semester minimum, dan batas penghasilan maksimum serta mencatat semua alasan gagal.</li>
-          <li><strong>Menyediakan Pencarian & Pembaruan Cepat:</strong> Mencari data berdasarkan NRP (<code>strcmp</code>) maupun potongan nama (<code>strstr</code>) serta memperbarui data melalui pointer.</li>
-          <li><strong>Menyimpan & Memuat Data Permanen:</strong> Menyimpan data pendaftaran, hasil seleksi, laporan, dan log aktivitas ke dalam file eksternal (<code>.txt</code>).</li>
-          <li><strong>Mengintegrasikan 5 Materi Utama Bahasa C:</strong> Menggabungkan Array, String, Pointer, Struct, dan Operasi File dalam satu aplikasi modular.</li>
-        </ol>
-      </div>
-    </div>
-    <div class="slide-footer"><span>Sistem Seleksi Beasiswa — Kelompok 5 (1-TKC)</span><span>Slide 3 / 23</span></div>
-  </section>
-
-  <!-- SLIDE 4: FITUR PROGRAM -->
+  <!-- SLIDE 3: KRITERIA & STRUKTUR FILE EKSTERNAL -->
   <section class="slide" data-type="table">
     <div class="slide-header">
       <div>
-        <div class="slide-tag">Arsitektur Menu</div>
-        <h2 class="slide-title">Fitur Program (Menu Utama 0 – 9)</h2>
+        <div class="slide-tag">Spesifikasi Sistem</div>
+        <h2 class="slide-title">Kriteria Seleksi & Arsitektur File Eksternal</h2>
       </div>
     </div>
     <div class="slide-body">
       <table class="data-table">
         <thead>
-          <tr><th style="width:60px;">No</th><th style="width:230px;">Fitur Menu</th><th>Keterangan Fungsi</th></tr>
+          <tr>
+            <th style="width:55px;">No</th>
+            <th style="width:235px;">Komponen / Nama File</th>
+            <th>Ketentuan & Peran dalam Sistem</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>1</td><td><strong>Tambah Data</strong></td><td>Input data mahasiswa baru dengan validasi NRP 10 digit unik, format nama, semester, IPK, penghasilan, dan tanggungan.</td></tr>
-          <tr><td>2</td><td><strong>Tampilkan Data</strong></td><td>Menampilkan seluruh data mahasiswa dalam tabel (urut sesuai input atau urut IPK tertinggi via array of pointer).</td></tr>
-          <tr><td>3</td><td><strong>Cari Data</strong></td><td>Mencari data mahasiswa berdasarkan NRP (persis), nama lengkap (persis), atau kata kunci nama (parsial).</td></tr>
-          <tr><td>4</td><td><strong>Ubah Data</strong></td><td>Memperbarui nama, semester, IPK, penghasilan, atau tanggungan melalui pointer dan mereset status seleksi lama.</td></tr>
-          <tr><td>5</td><td><strong>Hapus Data</strong></td><td>Menghapus data mahasiswa berdasarkan NRP dengan konfirmasi dan menggeser elemen array di belakangnya.</td></tr>
-          <tr><td>6</td><td><strong>Proses Transaksi (Seleksi)</strong></td><td>Menjalankan evaluasi kelayakan beasiswa seluruh mahasiswa atau mengubah parameter kriteria seleksi.</td></tr>
-          <tr><td>7</td><td><strong>Simpan Data</strong></td><td>Menyimpan data pendaftaran ke <code>data_mahasiswa.txt</code> dan hasil seleksi ke <code>hasil_seleksi.txt</code>.</td></tr>
-          <tr><td>8</td><td><strong>Baca Data</strong></td><td>Memuat kembali data pendaftaran dan hasil seleksi dari file <code>.txt</code> ke dalam array struct di memori.</td></tr>
-          <tr><td>9</td><td><strong>Laporan</strong></td><td>Menampilkan rekapitulasi jumlah pendaftar, persentase lulus, statistik IPK, daftar lolos, serta menyimpan ke <code>laporan_seleksi.txt</code>.</td></tr>
-          <tr><td>0</td><td><strong>Keluar</strong></td><td>Mengecek perubahan yang belum disimpan sebelum menutup program dan mencatat log keluar.</td></tr>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>Kriteria Default Seleksi</strong></td>
+            <td>IPK minimum <strong>&ge; 3.00</strong>, Semester aktif <strong>&ge; 3</strong>, dan Penghasilan orang tua maksimum <strong>&le; Rp 5.000.000</strong> (dapat diubah dinamis lewat Menu 6).</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><code>data_mahasiswa.txt</code></td>
+            <td>Menyimpan data master pendaftar (<code>NRP|NAMA|SEMESTER|IPK|PENGHASILAN|TANGGUNGAN</code>) dalam format teks berpemisah karakter pipa (<code>|</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><code>hasil_seleksi.txt</code></td>
+            <td>Menyimpan ambang batas kriteria aktif di baris pertama diikuti status <code>diproses</code>, <code>memenuhi</code>, dan rincian <code>alasan</code> per NRP.</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><code>laporan_seleksi.txt</code></td>
+            <td>Menyimpan laporan rekapitulasi statistik (total peserta, persentase lulus/gagal, IPK rata-rata/tertinggi/terendah, dan daftar lolos terurut IPK).</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><code>log_aktivitas.txt</code></td>
+            <td>Mencatat riwayat perubahan penting (<code>UBAH</code>, <code>HAPUS</code>, <code>LAPORAN</code>, <code>SIMPAN</code>) menggunakan mode append (<code>"a"</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>Sistem Seleksi Beasiswa — Kelompok 5 (1-TKC)</span><span>Slide 3 / 23</span></div>
+  </section>
+
+  <!-- SLIDE 4: DAFTAR MENU & MODULARITAS -->
+  <section class="slide" data-type="table">
+    <div class="slide-header">
+      <div>
+        <div class="slide-tag">Arsitektur Aplikasi</div>
+        <h2 class="slide-title">Struktur 10 Menu Utama & Pembagian 3 Modul</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <table class="data-table" style="font-size:13.8px;">
+        <thead>
+          <tr>
+            <th style="width:95px;">Menu</th>
+            <th style="width:255px;">Modul & Fungsi Utama</th>
+            <th>Deskripsi Fungsionalitas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Menu 1</strong></td>
+            <td>Modul 1 — <code>menuTambah()</code></td>
+            <td>Menambah data mahasiswa baru (kapasitas 100) dengan validasi NRP 10 digit unik, kapitalisasi otomatis nama, semester, IPK, dan data ekonomi.</td>
+          </tr>
+          <tr>
+            <td><strong>Menu 2</strong></td>
+            <td>Modul 1 — <code>menuTampil()</code></td>
+            <td>Menampilkan tabel data seluruh mahasiswa berdasarkan urutan input asli atau terurut berdasarkan IPK tertinggi (<code>urutkanIPK()</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Menu 3</strong></td>
+            <td>Modul 2 — <code>menuCari()</code></td>
+            <td>Mencari record mahasiswa berdasarkan NRP persis (<code>strcmp</code>), nama persis, atau kata kunci nama (<code>strstr</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Menu 4</strong></td>
+            <td>Modul 2 — <code>menuUbah()</code></td>
+            <td>Memperbarui atribut nama, semester, IPK, atau penghasilan langsung melalui pointer (<code>m-&gt;...</code>) dan mereset status hasil seleksi.</td>
+          </tr>
+          <tr>
+            <td><strong>Menu 5</strong></td>
+            <td>Modul 2 — <code>menuHapus()</code></td>
+            <td>Menghapus data mahasiswa berdasarkan NRP dengan konfirmasi pengguna dan pergeseran elemen array menggunakan aritmetika pointer.</td>
+          </tr>
+          <tr>
+            <td><strong>Menu 6</strong></td>
+            <td>Modul 2 — <code>periksaSeleksi()</code></td>
+            <td>Menjalankan evaluasi kelayakan massal seluruh pendaftar terhadap kriteria aktif, atau memperbarui syarat minimum kelulusan.</td>
+          </tr>
+          <tr>
+            <td><strong>Menu 7–9, 0</strong></td>
+            <td>Modul 3 — File &amp; Laporan</td>
+            <td><strong>7:</strong> Simpan ke <code>.txt</code> • <strong>8:</strong> Baca &amp; sinkronkan dari <code>.txt</code> • <strong>9:</strong> Cetak &amp; simpan laporan rekapitulasi • <strong>0:</strong> Cek simpan &amp; keluar program.</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -548,8 +627,8 @@
   <section class="slide" data-type="svg">
     <div class="slide-header">
       <div>
-        <div class="slide-tag">Diagram Alur Program</div>
-        <h2 class="slide-title">Flowchart — Menu Utama (main)</h2>
+        <div class="slide-tag">Diagram Alur Utama</div>
+        <h2 class="slide-title">Flowchart — Menu Utama (<code>main</code>)</h2>
       </div>
     </div>
     <div class="slide-body">
@@ -561,104 +640,99 @@
             </marker>
           </defs>
           <!-- Start -->
-          <rect x="25" y="25" width="110" height="42" rx="21" fill="#1e3a8a"/>
-          <text x="80" y="51" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">Mulai</text>
-          <line x1="135" y1="46" x2="175" y2="46" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+          <rect x="495" y="16" width="110" height="36" rx="18" fill="#1e3a8a"/>
+          <text x="550" y="39" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">Mulai</text>
+          <line x1="550" y1="52" x2="550" y2="76" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
 
-          <!-- Cek file awal -->
-          <polygon points="275,14 375,46 275,78 175,46" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
-          <text x="275" y="43" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">data_mahasiswa.txt</text>
-          <text x="275" y="58" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">ada?</text>
+          <!-- Init -->
+          <rect x="360" y="76" width="380" height="44" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+          <text x="550" y="96" fill="#0f172a" font-size="12.5" font-weight="bold" text-anchor="middle">Inisialisasi Kriteria Default &amp; 10 Data Contoh</text>
+          <text x="550" y="112" fill="#475569" font-size="11.5" text-anchor="middle">(IPK &ge; 3.00, Semester &ge; 3, Penghasilan &le; Rp 5.000.000)</text>
+          <line x1="550" y1="120" x2="550" y2="144" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
 
-          <line x1="375" y1="46" x2="435" y2="46" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
-          <text x="403" y="39" fill="#059669" font-size="12" font-weight="bold">Ya</text>
-          <rect x="435" y="25" width="180" height="42" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
-          <text x="525" y="50" fill="#0f172a" font-size="13" text-anchor="middle">Baca data dari file</text>
-
-          <line x1="275" y1="78" x2="275" y2="112" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
-          <text x="285" y="99" fill="#dc2626" font-size="12" font-weight="bold">Tidak</text>
-          <rect x="175" y="112" width="200" height="42" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
-          <text x="275" y="137" fill="#0f172a" font-size="13" text-anchor="middle">Muat 10 data contoh</text>
-
-          <!-- Merge to Menu -->
-          <line x1="525" y1="67" x2="525" y2="133" stroke="#1e3a8a" stroke-width="2"/>
-          <line x1="525" y1="133" x2="650" y2="133" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="375" y1="133" x2="650" y2="133" stroke="#1e3a8a" stroke-width="2"/>
-
-          <!-- Tampil Menu -->
-          <rect x="650" y="106" width="230" height="54" rx="8" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
-          <text x="765" y="130" fill="#1e3a8a" font-size="13" font-weight="bold" text-anchor="middle">Tampilkan Menu 0 - 9</text>
-          <text x="765" y="148" fill="#0f172a" font-size="12" text-anchor="middle">&amp; Input Pilihan Pengguna</text>
+          <!-- Menu Loop Box -->
+          <rect x="425" y="144" width="250" height="34" rx="8" fill="#dbeafe" stroke="#0284c7" stroke-width="2"/>
+          <text x="550" y="166" fill="#1e3a8a" font-size="13" font-weight="bold" text-anchor="middle">Tampilkan Menu 0 - 9 &amp; Input Pilihan</text>
 
           <!-- Horizontal bus -->
-          <line x1="765" y1="160" x2="765" y2="195" stroke="#1e3a8a" stroke-width="2"/>
-          <line x1="65" y1="195" x2="1035" y2="195" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="550" y1="178" x2="550" y2="202" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="65" y1="202" x2="1035" y2="202" stroke="#1e3a8a" stroke-width="2"/>
 
           <!-- Branches 1..9, 0, invalid -->
           <g font-size="11.5" text-anchor="middle" fill="#0f172a">
-            <line x1="65" y1="195" x2="65" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="65" y1="202" x2="65" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="22" y="225" width="86" height="44" rx="6" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
             <text x="65" y="244" font-weight="bold">Menu 1</text><text x="65" y="260">Tambah</text>
 
-            <line x1="160" y1="195" x2="160" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="160" y1="202" x2="160" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="117" y="225" width="86" height="44" rx="6" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
             <text x="160" y="244" font-weight="bold">Menu 2</text><text x="160" y="260">Tampil</text>
 
-            <line x1="255" y1="195" x2="255" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="255" y1="202" x2="255" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="212" y="225" width="86" height="44" rx="6" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
             <text x="255" y="244" font-weight="bold">Menu 3</text><text x="255" y="260">Cari</text>
 
-            <line x1="350" y1="195" x2="350" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="350" y1="202" x2="350" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="307" y="225" width="86" height="44" rx="6" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
             <text x="350" y="244" font-weight="bold">Menu 4</text><text x="350" y="260">Ubah</text>
 
-            <line x1="445" y1="195" x2="445" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="445" y1="202" x2="445" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="402" y="225" width="86" height="44" rx="6" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
             <text x="445" y="244" font-weight="bold">Menu 5</text><text x="445" y="260">Hapus</text>
 
-            <line x1="540" y1="195" x2="540" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="540" y1="202" x2="540" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="497" y="225" width="86" height="44" rx="6" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
             <text x="540" y="244" font-weight="bold">Menu 6</text><text x="540" y="260">Seleksi</text>
 
-            <line x1="635" y1="195" x2="635" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="635" y1="202" x2="635" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="592" y="225" width="86" height="44" rx="6" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
             <text x="635" y="244" font-weight="bold">Menu 7</text><text x="635" y="260">Simpan</text>
 
-            <line x1="730" y1="195" x2="730" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="730" y1="202" x2="730" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="687" y="225" width="86" height="44" rx="6" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
             <text x="730" y="244" font-weight="bold">Menu 8</text><text x="730" y="260">Baca</text>
 
-            <line x1="825" y1="195" x2="825" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="825" y1="202" x2="825" y2="225" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="782" y="225" width="86" height="44" rx="6" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
             <text x="825" y="244" font-weight="bold">Menu 9</text><text x="825" y="260">Laporan</text>
 
             <!-- Invalid -->
-            <line x1="925" y1="195" x2="925" y2="225" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="925" y1="202" x2="925" y2="225" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="880" y="225" width="90" height="44" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
             <text x="925" y="244" fill="#dc2626" font-weight="bold">Lainnya</text><text x="925" y="260" fill="#dc2626">Tidak Valid</text>
 
             <!-- Menu 0 Keluar -->
-            <line x1="1035" y1="195" x2="1035" y2="225" stroke="#059669" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="1035" y1="202" x2="1035" y2="225" stroke="#059669" stroke-width="2" marker-end="url(#arr)"/>
             <rect x="990" y="225" width="90" height="44" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
             <text x="1035" y="244" fill="#059669" font-weight="bold">Menu 0</text><text x="1035" y="260" fill="#059669">Keluar</text>
           </g>
 
-          <!-- Return loop from 1-9 & invalid back to menu -->
-          <line x1="65" y1="269" x2="65" y2="310" stroke="#64748b" stroke-width="1.5"/>
-          <line x1="925" y1="269" x2="925" y2="310" stroke="#64748b" stroke-width="1.5"/>
-          <line x1="65" y1="310" x2="925" y2="310" stroke="#64748b" stroke-width="1.5"/>
-          <line x1="925" y1="310" x2="925" y2="133" stroke="#64748b" stroke-width="1.5"/>
-          <line x1="925" y1="133" x2="880" y2="133" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
-          <text x="480" y="328" fill="#475569" font-size="12" text-anchor="middle">Kembali ke perulangan Menu Utama</text>
+          <!-- Return stems from ALL 1-9 & invalid back to menu cleanly -->
+          <g stroke="#64748b" stroke-width="1.5">
+            <line x1="65" y1="269" x2="65" y2="312"/>
+            <line x1="160" y1="269" x2="160" y2="312"/>
+            <line x1="255" y1="269" x2="255" y2="312"/>
+            <line x1="350" y1="269" x2="350" y2="312"/>
+            <line x1="445" y1="269" x2="445" y2="312"/>
+            <line x1="540" y1="269" x2="540" y2="312"/>
+            <line x1="635" y1="269" x2="635" y2="312"/>
+            <line x1="730" y1="269" x2="730" y2="312"/>
+            <line x1="825" y1="269" x2="825" y2="312"/>
+            <line x1="925" y1="269" x2="925" y2="312"/>
+            <line x1="65" y1="312" x2="978" y2="312"/>
+            <line x1="978" y1="312" x2="978" y2="161"/>
+            <line x1="978" y1="161" x2="675" y2="161" marker-end="url(#arr)"/>
+          </g>
+          <text x="495" y="330" fill="#475569" font-size="12" text-anchor="middle">Kembali ke perulangan Menu Utama (do - while pilihan != 0)</text>
 
           <!-- Exit flow -->
           <line x1="1035" y1="269" x2="1035" y2="315" stroke="#059669" stroke-width="2" marker-end="url(#arr)"/>
-          <rect x="955" y="315" width="135" height="44" rx="6" fill="#fff" stroke="#059669" stroke-width="1.5"/>
-          <text x="1022" y="335" fill="#0f172a" font-size="11.5" text-anchor="middle">Cek Simpan &amp;</text>
-          <text x="1022" y="350" fill="#0f172a" font-size="11.5" text-anchor="middle">Catat Log Selesai</text>
-          <line x1="1022" y1="359" x2="1022" y2="385" stroke="#059669" stroke-width="2" marker-end="url(#arr)"/>
-          <rect x="967" y="385" width="110" height="38" rx="19" fill="#059669"/>
-          <text x="1022" y="409" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">Selesai</text>
+          <rect x="985" y="315" width="102" height="44" rx="6" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+          <text x="1036" y="335" fill="#0f172a" font-size="11" text-anchor="middle">Cek Simpan &amp;</text>
+          <text x="1036" y="350" fill="#0f172a" font-size="11" text-anchor="middle">Catat Log</text>
+          <line x1="1036" y1="359" x2="1036" y2="385" stroke="#059669" stroke-width="2" marker-end="url(#arr)"/>
+          <rect x="986" y="385" width="100" height="38" rx="19" fill="#059669"/>
+          <text x="1036" y="409" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">Selesai</text>
         </svg>
       </div>
     </div>
@@ -681,7 +755,6 @@
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
             </marker>
           </defs>
-          <!-- Divider -->
           <line x1="590" y1="15" x2="590" y2="425" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,6"/>
 
           <!-- MENU 1 -->
@@ -695,18 +768,19 @@
 
           <line x1="395" y1="130" x2="440" y2="130" stroke="#dc2626" stroke-width="2" marker-end="url(#arr2)"/>
           <text x="415" y="122" fill="#dc2626" font-size="12" font-weight="bold">Ya</text>
-          <rect x="440" y="110" width="130" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-          <text x="505" y="134" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">Data Penuh!</text>
+          <rect x="440" y="110" width="125" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="502" y="134" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">Data Penuh!</text>
+          <polyline points="502,150 502,411 350,411" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr2)"/>
 
           <line x1="295" y1="160" x2="295" y2="188" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr2)"/>
           <text x="306" y="178" fill="#059669" font-size="12" font-weight="bold">Tidak</text>
 
-          <rect x="175" y="188" width="240" height="44" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+          <polygon points="180,188 422,188 410,232 168,232" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="295" y="207" fill="#0f172a" font-size="12" text-anchor="middle">Input &amp; Validasi NRP (10 digit unik)</text>
           <text x="295" y="223" fill="#0f172a" font-size="12" text-anchor="middle">dan Format Nama Lengkap</text>
           <line x1="295" y1="232" x2="295" y2="258" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr2)"/>
 
-          <rect x="175" y="258" width="240" height="44" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+          <polygon points="180,258 422,258 410,302 168,302" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="295" y="277" fill="#0f172a" font-size="12" text-anchor="middle">Input &amp; Validasi Semester, IPK,</text>
           <text x="295" y="293" fill="#0f172a" font-size="12" text-anchor="middle">Penghasilan Ortu, &amp; Tanggungan</text>
           <line x1="295" y1="302" x2="295" y2="328" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr2)"/>
@@ -731,11 +805,12 @@
           <text x="955" y="126" fill="#dc2626" font-size="12" font-weight="bold">Ya</text>
           <rect x="975" y="114" width="110" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
           <text x="1030" y="138" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">Data Kosong</text>
+          <polyline points="1030,154 1030,413 900,413" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr2)"/>
 
           <line x1="845" y1="164" x2="845" y2="195" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr2)"/>
           <text x="856" y="183" fill="#059669" font-size="12" font-weight="bold">Tidak</text>
 
-          <rect x="725" y="195" width="240" height="44" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+          <polygon points="730,195 972,195 960,239 718,239" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="845" y="214" fill="#0f172a" font-size="12" text-anchor="middle">Pilih Urutan Tampilan:</text>
           <text x="845" y="230" fill="#0f172a" font-size="12" text-anchor="middle">1. Sesuai Input | 2. IPK Tertinggi</text>
           <line x1="845" y1="239" x2="845" y2="268" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr2)"/>
@@ -744,7 +819,7 @@
           <text x="845" y="293" fill="#0f172a" font-size="12" text-anchor="middle">Jika pilih 2: urutkanIPK(urut[], n)</text>
           <line x1="845" y1="310" x2="845" y2="338" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr2)"/>
 
-          <rect x="725" y="338" width="240" height="38" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
+          <polygon points="730,338 972,338 960,376 718,376" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
           <text x="845" y="362" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Cetak Tabel Header &amp; Baris Data</text>
           <line x1="845" y1="376" x2="845" y2="396" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr2)"/>
 
@@ -780,13 +855,15 @@
           <text x="275" y="64" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">Mulai</text>
           <line x1="275" y1="76" x2="275" y2="104" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr3)"/>
 
-          <rect x="145" y="104" width="260" height="44" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+          <polygon points="150,104 412,104 400,148 138,148" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="275" y="123" fill="#0f172a" font-size="12" text-anchor="middle">Pilih Mode: 1. NRP (strcmp)</text>
           <text x="275" y="139" fill="#0f172a" font-size="12" text-anchor="middle">2. Nama Persis | 3. Kata Kunci (strstr)</text>
           <line x1="275" y1="148" x2="275" y2="176" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr3)"/>
 
           <rect x="165" y="176" width="220" height="38" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="275" y="200" fill="#0f172a" font-size="12" text-anchor="middle">Telusuri Array via Pointer p</text>
+          <polyline points="165,204 134,204 134,185 165,185" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr3)"/>
+          <text x="115" y="198" fill="#0284c7" font-size="10.5" font-weight="bold" text-anchor="middle">p++</text>
           <line x1="275" y1="214" x2="275" y2="244" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr3)"/>
 
           <polygon points="275,244 375,274 275,304 175,274" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
@@ -796,11 +873,12 @@
           <text x="392" y="266" fill="#dc2626" font-size="12" font-weight="bold">Tidak</text>
           <rect x="415" y="254" width="120" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
           <text x="475" y="278" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">Tidak Ditemukan</text>
+          <polyline points="475,294 475,413 330,413" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr3)"/>
 
           <line x1="275" y1="304" x2="275" y2="334" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr3)"/>
           <text x="286" y="323" fill="#059669" font-size="12" font-weight="bold">Ya</text>
 
-          <rect x="165" y="334" width="220" height="40" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
+          <polygon points="170,334 392,334 380,374 158,374" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
           <text x="275" y="358" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Tampilkan Detail / Tabel Hasil</text>
           <line x1="275" y1="374" x2="275" y2="396" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr3)"/>
 
@@ -813,7 +891,7 @@
           <text x="825" y="64" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">Mulai</text>
           <line x1="825" y1="76" x2="825" y2="104" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr3)"/>
 
-          <rect x="715" y="104" width="220" height="38" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+          <polygon points="720,104 942,104 930,142 708,142" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="825" y="128" fill="#0f172a" font-size="12" text-anchor="middle">Input NRP &amp; Panggil cariNRP()</text>
           <line x1="825" y1="142" x2="825" y2="170" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr3)"/>
 
@@ -824,11 +902,12 @@
           <text x="942" y="192" fill="#dc2626" font-size="12" font-weight="bold">Tidak</text>
           <rect x="965" y="180" width="120" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
           <text x="1025" y="204" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">NRP Tidak Ada</text>
+          <polyline points="1025,220 1025,413 880,413" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr3)"/>
 
           <line x1="825" y1="230" x2="825" y2="258" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr3)"/>
           <text x="836" y="248" fill="#059669" font-size="12" font-weight="bold">Ya</text>
 
-          <rect x="705" y="258" width="240" height="44" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+          <polygon points="710,258 952,258 940,302 698,302" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="825" y="277" fill="#0f172a" font-size="12" text-anchor="middle">Input Data Baru (Enter = Tetap)</text>
           <text x="825" y="293" fill="#0f172a" font-size="12" text-anchor="middle">Update m-&gt;ipk &amp; m-&gt;pendukung</text>
           <line x1="825" y1="302" x2="825" y2="332" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr3)"/>
@@ -869,8 +948,8 @@
           <text x="275" y="64" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">Mulai</text>
           <line x1="275" y1="76" x2="275" y2="104" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr4)"/>
 
-          <rect x="165" y="104" width="220" height="38" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
-          <text x="275" y="128" fill="#0f172a" font-size="12" text-anchor="middle">Cari NRP Target via cariNRP()</text>
+          <polygon points="170,104 392,104 380,142 158,142" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+          <text x="275" y="128" fill="#0f172a" font-size="12" text-anchor="middle">Input &amp; Cari NRP via cariNRP()</text>
           <line x1="275" y1="142" x2="275" y2="170" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr4)"/>
 
           <polygon points="275,170 385,202 275,234 165,202" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
@@ -881,6 +960,7 @@
           <text x="400" y="194" fill="#dc2626" font-size="12" font-weight="bold">Tidak</text>
           <rect x="425" y="182" width="110" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
           <text x="480" y="206" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">Batal Hapus</text>
+          <polyline points="480,222 480,413 330,413" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr4)"/>
 
           <line x1="275" y1="234" x2="275" y2="264" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr4)"/>
           <text x="286" y="253" fill="#059669" font-size="12" font-weight="bold">Ya</text>
@@ -888,9 +968,11 @@
           <rect x="155" y="264" width="240" height="44" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="275" y="283" fill="#0f172a" font-size="12" text-anchor="middle">Geser Elemen Array (*p = *(p+1))</text>
           <text x="275" y="299" fill="#0f172a" font-size="12" text-anchor="middle">Kurangi jumlah--</text>
+          <polyline points="155,296 124,296 124,276 155,276" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr4)"/>
+          <text x="105" y="290" fill="#0284c7" font-size="10.5" font-weight="bold" text-anchor="middle">p++</text>
           <line x1="275" y1="308" x2="275" y2="338" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr4)"/>
 
-          <rect x="165" y="338" width="220" height="38" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
+          <polygon points="170,338 392,338 380,376 158,376" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
           <text x="275" y="362" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Tampilkan Sisa Data &amp; Catat Log</text>
           <line x1="275" y1="376" x2="275" y2="396" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr4)"/>
 
@@ -912,6 +994,7 @@
           <rect x="965" y="112" width="120" height="48" rx="6" fill="#fff" stroke="#0284c7" stroke-width="1.5"/>
           <text x="1025" y="133" fill="#0f172a" font-size="11.5" text-anchor="middle">Update Kriteria</text>
           <text x="1025" y="148" fill="#0f172a" font-size="11.5" text-anchor="middle">&amp; Reset Hasil</text>
+          <polyline points="1025,160 1025,414 880,414" fill="none" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr4)"/>
 
           <line x1="825" y1="168" x2="825" y2="196" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr4)"/>
           <text x="836" y="186" fill="#059669" font-size="12" font-weight="bold">1</text>
@@ -924,9 +1007,11 @@
           <rect x="695" y="274" width="260" height="46" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="825" y="294" fill="#0f172a" font-size="12" text-anchor="middle">Set memenuhi = 1 atau 0</text>
           <text x="825" y="310" fill="#0f172a" font-size="11.5" text-anchor="middle">&amp; Gabungkan Semua Alasan Gagal</text>
+          <polyline points="695,297 662,297 662,221 695,221" fill="none" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr4)"/>
+          <text x="644" y="263" fill="#0284c7" font-size="10.5" font-weight="bold" text-anchor="middle">p++</text>
           <line x1="825" y1="320" x2="825" y2="346" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr4)"/>
 
-          <rect x="705" y="346" width="240" height="36" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
+          <polygon points="710,346 952,346 940,382 698,382" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
           <text x="825" y="368" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Tampilkan Tabel &amp; Jumlah Lulus/Gagal</text>
           <line x1="825" y1="382" x2="825" y2="398" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr4)"/>
 
@@ -974,6 +1059,7 @@
           <text x="392" y="196" fill="#dc2626" font-size="12" font-weight="bold">Tidak</text>
           <rect x="415" y="184" width="120" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
           <text x="475" y="208" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">Gagal Menulis</text>
+          <polyline points="475,224 475,413 330,413" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr5)"/>
 
           <line x1="275" y1="234" x2="275" y2="264" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr5)"/>
           <text x="286" y="253" fill="#059669" font-size="12" font-weight="bold">Ya</text>
@@ -981,6 +1067,8 @@
           <rect x="145" y="264" width="260" height="48" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="275" y="284" fill="#0f172a" font-size="12" text-anchor="middle">Tulis Header &amp; Loop fprintf()</text>
           <text x="275" y="300" fill="#0f172a" font-size="11.5" text-anchor="middle">Format Pemisah '|' ke Kedua File</text>
+          <polyline points="145,298 114,298 114,278 145,278" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr5)"/>
+          <text x="95" y="292" fill="#0284c7" font-size="10.5" font-weight="bold" text-anchor="middle">p++</text>
           <line x1="275" y1="312" x2="275" y2="340" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr5)"/>
 
           <rect x="165" y="340" width="220" height="36" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
@@ -1007,6 +1095,7 @@
           <text x="942" y="192" fill="#dc2626" font-size="12" font-weight="bold">Tidak</text>
           <rect x="965" y="180" width="120" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
           <text x="1025" y="204" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">File Tidak Ada!</text>
+          <polyline points="1025,220 1025,413 880,413" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr5)"/>
 
           <line x1="825" y1="230" x2="825" y2="260" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr5)"/>
           <text x="836" y="249" fill="#059669" font-size="12" font-weight="bold">Ya</text>
@@ -1014,6 +1103,8 @@
           <rect x="695" y="260" width="260" height="48" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="825" y="280" fill="#0f172a" font-size="12" text-anchor="middle">Parsing Tiap Baris fgets() &amp; pecah('|')</text>
           <text x="825" y="296" fill="#0f172a" font-size="11.5" text-anchor="middle">Validasi &amp; Isi Array Struct Mahasiswa</text>
+          <polyline points="695,294 662,294 662,274 695,274" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr5)"/>
+          <text x="638" y="288" fill="#0284c7" font-size="10.5" font-weight="bold" text-anchor="middle">!= EOF</text>
           <line x1="825" y1="308" x2="825" y2="338" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr5)"/>
 
           <rect x="695" y="338" width="260" height="38" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
@@ -1056,9 +1147,11 @@
           <rect x="370" y="150" width="360" height="46" rx="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="550" y="170" fill="#0f172a" font-size="12.5" text-anchor="middle">Hitung Statistik IPK &amp; Penyebab Gagal via Pointer:</text>
           <text x="550" y="186" fill="#0f172a" font-size="12" text-anchor="middle">Rata-rata, Tertinggi, Terendah, &amp; Urutkan Daftar Lolos</text>
+          <polyline points="370,183 335,183 335,163 370,163" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr6)"/>
+          <text x="315" y="177" fill="#0284c7" font-size="10.5" font-weight="bold" text-anchor="middle">p++</text>
           <line x1="550" y1="196" x2="550" y2="222" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr6)"/>
 
-          <rect x="390" y="222" width="320" height="38" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
+          <polygon points="395,222 718,222 706,260 383,260" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
           <text x="550" y="246" fill="#0f172a" font-size="12.5" font-weight="bold" text-anchor="middle">Cetak Laporan ke Layar (tulisLaporan(stdout))</text>
           <line x1="550" y1="260" x2="550" y2="286" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr6)"/>
 
@@ -1073,8 +1166,7 @@
 
           <line x1="550" y1="350" x2="550" y2="394" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr6)"/>
           <text x="562" y="375" fill="#64748b" font-size="12" font-weight="bold">Tidak</text>
-          <line x1="880" y1="342" x2="880" y2="411" stroke="#059669" stroke-width="2"/>
-          <line x1="880" y1="411" x2="605" y2="411" stroke="#059669" stroke-width="2" marker-end="url(#arr6)"/>
+          <polyline points="880,342 880,411 605,411" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr6)"/>
 
           <rect x="495" y="394" width="110" height="34" rx="17" fill="#059669"/>
           <text x="550" y="416" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">Selesai</text>
@@ -1093,9 +1185,9 @@
       </div>
     </div>
     <div class="slide-body">
-      <table class="data-table" style="font-size:16px;">
+      <table class="data-table" style="font-size:15px;">
         <thead>
-          <tr><th style="width:150px;">Materi</th><th>Implementasi dalam Program (<code>beasiswa.c</code>)</th></tr>
+          <tr><th style="width:155px;">Materi</th><th>Implementasi dalam Program (<code>beasiswa.c</code>)</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -1136,7 +1228,7 @@
       <div class="grid-3">
         <div class="card">
           <h3>1. Mahasiswa 1 (Modul 1)</h3>
-          <p style="font-size:14px; color:var(--accent); font-weight:600;">[Habib Al Habsy Harahap (3226600078)]</p>
+          <p style="font-size:14px; color:var(--accent); font-weight:700;">Habib Al Habsy Harahap (3226600078)</p>
           <ul class="clean-list" style="font-size:15px;">
             <li>Merancang <code>struct Mahasiswa</code> dan <code>DataPendukung</code>.</li>
             <li>Membuat fungsi input dan validasi pendaftaran (<code>menuTambah</code>, <code>bacaNrpBaru</code>, <code>bacaNama</code>).</li>
@@ -1145,7 +1237,7 @@
         </div>
         <div class="card">
           <h3>2. Mahasiswa 2 (Modul 2)</h3>
-          <p style="font-size:14px; color:var(--accent); font-weight:600;">[Muhammad Asrya Arthareza (3226600061)]</p>
+          <p style="font-size:14px; color:var(--accent); font-weight:700;">Muhammad Asrya Arthareza (3226600061)</p>
           <ul class="clean-list" style="font-size:15px;">
             <li>Membuat fungsi pencarian berdasarkan NRP (<code>strcmp</code>) dan nama (<code>strstr</code>).</li>
             <li>Membuat pembaruan IPK/penghasilan via pointer (<code>menuUbah</code>) dan penghapusan record (<code>menuHapus</code>).</li>
@@ -1180,6 +1272,7 @@
 #define FILE_DATA "data_mahasiswa.txt"
 #define FILE_HASIL "hasil_seleksi.txt"
 #define FILE_LAPORAN "laporan_seleksi.txt"
+#define FILE_LOG "log_aktivitas.txt"
 
 typedef struct {
     long penghasilan;
@@ -1205,7 +1298,11 @@ typedef struct {
     float ipkMin;
     int semesterMin;
     long penghasilanMax;
-} Kriteria;</pre>
+} Kriteria;
+
+typedef struct {
+    int total, memenuhi, tidak, belum;
+} Rekap;</pre>
         <div class="ss-box" onclick="pilihGambar(this)">
           <input type="file" accept="image/*" onchange="muatGambar(this)">
           <div class="ss-placeholder">📸 Klik untuk Masukkan Screenshot Tampilan Awal / Menu Utama<span>(Output saat program pertama kali dijalankan)</span></div>
@@ -1225,7 +1322,16 @@ typedef struct {
     </div>
     <div class="slide-body">
       <div class="grid-code">
-        <pre class="code-block">int nrpValid(const char *nrp) {
+        <pre class="code-block">void trim(char *s) {
+    int awal = 0, akhir = (int)strlen(s) - 1;
+    while (s[awal] && isspace((unsigned char)s[awal])) awal++;
+    while (akhir >= awal && isspace((unsigned char)s[akhir])) akhir--;
+    int len = (akhir >= awal) ? (akhir - awal + 1) : 0;
+    if (awal > 0 && len > 0) memmove(s, s + awal, len);
+    s[len] = ' ';
+}
+
+int nrpValid(const char *nrp) {
     if (strlen(nrp) != 10) return 0;
     for (int i = 0; i < 10; i++)
         if (!isdigit((unsigned char)nrp[i])) return 0;
@@ -1245,7 +1351,21 @@ void formatNama(char *s) {
             awalKata = 0;
         }
     }
-    s[j] = '\0';
+    s[j] = ' ';
+}
+
+long bacaAngka(const char *prompt, long min, long max, int opsional, long def) {
+    char buf[64], *end;
+    while (1) {
+        printf("%s", prompt);
+        if (!fgets(buf, sizeof(buf), stdin)) return def;
+        trim(buf);
+        if (opsional && buf[0] == ' ') return def;
+        long val = strtol(buf, &end, 10);
+        if (*end == ' ' && val >= min && val <= max) return val;
+        printf("  [!] Masukkan angka bulat antara %ld - %ld.
+", min, max);
+    }
 }</pre>
         <div class="ss-box" onclick="pilihGambar(this)">
           <input type="file" accept="image/*" onchange="muatGambar(this)">
@@ -1304,15 +1424,14 @@ void urutkanIPK(Mahasiswa *daftar[], int n) {
     <div class="slide-header">
       <div>
         <div class="slide-tag">Bedah Kode Modul 2</div>
-        <h2 class="slide-title">Fungsi cariNRP(), cariNama(), & Pembaruan via Pointer</h2>
+        <h2 class="slide-title">Fungsi cariNRP(), cariNama(), & menuUbah()</h2>
       </div>
     </div>
     <div class="slide-body">
       <div class="grid-code">
         <pre class="code-block">Mahasiswa *cariNRP(Mahasiswa *data, int jumlah, const char *nrp) {
-    for (Mahasiswa *p = data; p < data + jumlah; p++) {
+    for (Mahasiswa *p = data; p < data + jumlah; p++)
         if (strcmp(p->nrp, nrp) == 0) return p;
-    }
     return NULL;
 }
 
@@ -1328,7 +1447,19 @@ int cariNama(Mahasiswa *data, int jumlah, const char *nama, Mahasiswa *hasil[], 
     return ditemukan;
 }
 
-void perbaruiIPK(Mahasiswa *m, float ipkBaru) { m->ipk = ipkBaru; }</pre>
+int menuUbah(Mahasiswa *data, int jumlah) {
+    char nrp[16];
+    bacaNrpCari("Masukkan NRP yang akan diubah: ", nrp);
+    Mahasiswa *m = cariNRP(data, jumlah, nrp); // Akses langsung alamat memori
+    if (!m) return 0;
+    bacaNama("Nama baru (Enter=tetap)       : ", 1, m->nama);
+    m->semester = (int)bacaAngka("Semester baru (Enter=tetap)   : ", 1, 14, 1, m->semester);
+    m->ipk = bacaDesimal("IPK baru (Enter=tetap)        : ", 0.0f, 4.0f, 1, m->ipk);
+    m->pendukung.penghasilan = bacaAngka("Penghasilan baru (Enter=tetap): ", 0, 999999999L, 1, m->pendukung.penghasilan);
+    resetHasil(m); // Reset status seleksi karena data berubah
+    catatLog("UBAH", m->nrp);
+    return 1;
+}</pre>
         <div class="ss-box" onclick="pilihGambar(this)">
           <input type="file" accept="image/*" onchange="muatGambar(this)">
           <div class="ss-placeholder">📸 Klik untuk Masukkan Screenshot Menu 3 &amp; Menu 4<span>(Output Cari Data &amp; Ubah Data via Pointer)</span></div>
@@ -1343,38 +1474,49 @@ void perbaruiIPK(Mahasiswa *m, float ipkBaru) { m->ipk = ipkBaru; }</pre>
     <div class="slide-header">
       <div>
         <div class="slide-tag">Bedah Kode Modul 2</div>
-        <h2 class="slide-title">Fungsi periksaSeleksi() & Geser Array Hapus</h2>
+        <h2 class="slide-title">Fungsi periksaSeleksi() & menuHapus()</h2>
       </div>
     </div>
     <div class="slide-body">
       <div class="grid-code">
         <pre class="code-block">void periksaSeleksi(Mahasiswa *m, const Kriteria *k) {
     char buf[128], gajiMhs[24], gajiMax[24];
-    m->hasil.alasan[0] = '\0';
-
+    m->hasil.alasan[0] = ' ';
     if (!cekIPK(m, k)) {
         sprintf(buf, "IPK %.2f di bawah minimum %.2f", m->ipk, k->ipkMin);
         strcat(m->hasil.alasan, buf);
     }
     if (!cekSemester(m, k)) {
-        if (m->hasil.alasan[0] != '\0') strcat(m->hasil.alasan, "; ");
+        if (m->hasil.alasan[0] != ' ') strcat(m->hasil.alasan, "; ");
         sprintf(buf, "Semester %d belum mencapai %d", m->semester, k->semesterMin);
         strcat(m->hasil.alasan, buf);
     }
     if (!cekPenghasilan(m, k)) {
-        if (m->hasil.alasan[0] != '\0') strcat(m->hasil.alasan, "; ");
+        if (m->hasil.alasan[0] != ' ') strcat(m->hasil.alasan, "; ");
         rupiah(m->pendukung.penghasilan, gajiMhs);
         rupiah(k->penghasilanMax, gajiMax);
         sprintf(buf, "Penghasilan %s melebihi batas %s", gajiMhs, gajiMax);
         strcat(m->hasil.alasan, buf);
     }
     m->hasil.diproses = 1;
-    m->hasil.memenuhi = (m->hasil.alasan[0] == '\0');
+    m->hasil.memenuhi = (m->hasil.alasan[0] == ' ');
     if (m->hasil.memenuhi) strcpy(m->hasil.alasan, "Memenuhi semua kriteria.");
+}
+
+int menuHapus(Mahasiswa *data, int *jumlah) {
+    char nrp[16];
+    bacaNrpCari("Masukkan NRP yang akan dihapus: ", nrp);
+    Mahasiswa *target = cariNRP(data, *jumlah, nrp);
+    if (!target || !konfirmasi("Yakin hapus data ini? (y/n): ")) return 0;
+    for (Mahasiswa *p = target; p < data + *jumlah - 1; p++)
+        *p = *(p + 1); // Geser elemen array via pointer
+    (*jumlah)--;
+    catatLog("HAPUS", nrp);
+    return 1;
 }</pre>
         <div class="ss-box" onclick="pilihGambar(this)">
           <input type="file" accept="image/*" onchange="muatGambar(this)">
-          <div class="ss-placeholder">📸 Klik untuk Masukkan Screenshot Menu 6 (Proses Seleksi)<span>(Tabel hasil evaluasi 10 mahasiswa)</span></div>
+          <div class="ss-placeholder">📸 Klik untuk Masukkan Screenshot Menu 5 &amp; Menu 6<span>(Output Hapus Data &amp; Hasil Proses Seleksi)</span></div>
         </div>
       </div>
     </div>
@@ -1408,6 +1550,29 @@ void perbaruiIPK(Mahasiswa *m, float ipkBaru) { m->ipk = ipkBaru; }</pre>
     fclose(fileData);
     fclose(fileHasil);
     return 1;
+}
+
+int bacaDariFile(Mahasiswa *data, int *jumlah, Kriteria *k) {
+    FILE *fileData = fopen(FILE_DATA, "r");
+    if (!fileData) return 0;
+    char baris[320], *kolom[8];
+    int n = 0;
+    while (fgets(baris, sizeof(baris), fileData) && n < MAKS) {
+        trim(baris);
+        if (baris[0] == '\0' || baris[0] == '#') continue;
+        if (pecah(baris, '|', kolom, 6) == 6) {
+            strcpy(data[n].nrp, kolom[0]);
+            strcpy(data[n].nama, kolom[1]);
+            data[n].semester = atoi(kolom[2]);
+            data[n].ipk = (float)atof(kolom[3]);
+            data[n].pendukung.penghasilan = atol(kolom[4]);
+            data[n].pendukung.tanggungan = atoi(kolom[5]);
+            resetHasil(&data[n++]);
+        }
+    }
+    fclose(fileData);
+    *jumlah = n;
+    return 1; // Dilanjutkan pencocokan hasil_seleksi.txt via cariNRP()
 }</pre>
         <div class="ss-box" onclick="pilihGambar(this)">
           <input type="file" accept="image/*" onchange="muatGambar(this)">
@@ -1428,24 +1593,39 @@ void perbaruiIPK(Mahasiswa *m, float ipkBaru) { m->ipk = ipkBaru; }</pre>
     </div>
     <div class="slide-body">
       <div class="grid-code">
-        <pre class="code-block">// Satu fungsi untuk layar (stdout) maupun file (FILE*)
+        <pre class="code-block">// Satu fungsi serbaguna untuk layar (stdout) maupun file (FILE*)
 void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
     Rekap r = hitungRekap(data, jumlah);
-    fprintf(out, "Rekapitulasi\n");
-    fprintf(out, "  Total mahasiswa       : %d\n", r.total);
-    fprintf(out, "  Memenuhi kriteria     : %d (%.1f%%)\n", r.memenuhi, 100.0 * r.memenuhi / r.total);
-    fprintf(out, "  Tidak memenuhi        : %d (%.1f%%)\n", r.tidak, 100.0 * r.tidak / r.total);
+    fprintf(out, "Rekapitulasi Seleksi\n");
+    fprintf(out, "  Total mahasiswa   : %d\n", r.total);
+    fprintf(out, "  Memenuhi kriteria : %d (%.1f%%)\n", r.memenuhi, 100.0 * r.memenuhi / r.total);
+    fprintf(out, "  Tidak memenuhi    : %d (%.1f%%)\n", r.tidak, 100.0 * r.tidak / r.total);
 
-    float jumlahIpk = 0.0f;
-    const Mahasiswa *tertinggi = data, *terendah = data;
-    for (const Mahasiswa *p = data; p < data + jumlah; p++) {
-        jumlahIpk += p->ipk;
-        if (p->ipk > tertinggi->ipk) tertinggi = p;
-        if (p->ipk < terendah->ipk) terendah = p;
+    float sumIpk = 0.0f;
+    const Mahasiswa *maxMhs = data, *minMhs = data;
+    Mahasiswa *lolos[MAKS];
+    int nLolos = 0;
+    for (Mahasiswa *p = data; p < data + jumlah; p++) {
+        sumIpk += p->ipk;
+        if (p->ipk > maxMhs->ipk) maxMhs = p;
+        if (p->ipk < minMhs->ipk) minMhs = p;
+        if (p->hasil.diproses && p->hasil.memenuhi) lolos[nLolos++] = p;
     }
-    fprintf(out, "  IPK rata-rata         : %.2f\n", jumlahIpk / jumlah);
-    fprintf(out, "  IPK tertinggi         : %.2f (%s)\n", tertinggi->ipk, tertinggi->nama);
-    fprintf(out, "  IPK terendah          : %.2f (%s)\n", terendah->ipk, terendah->nama);
+    urutkanIPK(lolos, nLolos);
+    fprintf(out, "  IPK Rata-rata     : %.2f | Tertinggi: %.2f | Terendah: %.2f\n",
+            sumIpk / jumlah, maxMhs->ipk, minMhs->ipk);
+}
+
+void menuLaporan(Mahasiswa *data, int jumlah, const Kriteria *k) {
+    tulisLaporan(stdout, data, jumlah, k);
+    if (konfirmasi("Simpan laporan ke laporan_seleksi.txt? (y/n): ")) {
+        FILE *f = fopen(FILE_LAPORAN, "w");
+        if (f) {
+            tulisLaporan(f, data, jumlah, k);
+            fclose(f);
+            catatLog("LAPORAN", FILE_LAPORAN);
+        }
+    }
 }</pre>
         <div class="ss-box" onclick="pilihGambar(this)">
           <input type="file" accept="image/*" onchange="muatGambar(this)">
@@ -1468,7 +1648,7 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
       <div class="grid-2">
         <div class="card">
           <h3>Skenario 1: Menyimpan Data (Menu 7)</h3>
-          <p style="font-size:15px;"><strong>Hasil Diharapkan:</strong> 10 record pendaftaran dan hasil seleksi berhasil ditulis ke <code>data_mahasiswa.txt</code> dan <code>hasil_seleksi.txt</code> dengan pemisah <code>|</code>.</p>
+          <p style="font-size:14.5px;"><strong>Hasil Diharapkan:</strong> 10 record pendaftaran dan hasil seleksi berhasil ditulis ke <code>data_mahasiswa.txt</code> dan <code>hasil_seleksi.txt</code> dengan pemisah <code>|</code>.</p>
           <div class="ss-box" onclick="pilihGambar(this)">
             <input type="file" accept="image/*" onchange="muatGambar(this)">
             <div class="ss-placeholder">📸 Screenshot Skenario 1 (Menu 7 Simpan Data)<span>Klik untuk memasukkan gambar hasil simpan</span></div>
@@ -1476,7 +1656,7 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
         </div>
         <div class="card">
           <h3>Skenario 2: Membaca Data (Menu 8)</h3>
-          <p style="font-size:15px;"><strong>Hasil Diharapkan:</strong> Program membaca seluruh baris dari file <code>.txt</code> dan mencocokkan status seleksi berdasarkan NRP ke memori.</p>
+          <p style="font-size:14.5px;"><strong>Hasil Diharapkan:</strong> Program membaca seluruh baris dari file <code>.txt</code> dan mencocokkan status seleksi berdasarkan NRP ke memori.</p>
           <div class="ss-box" onclick="pilihGambar(this)">
             <input type="file" accept="image/*" onchange="muatGambar(this)">
             <div class="ss-placeholder">📸 Screenshot Skenario 2 (Menu 8 Baca Data)<span>Klik untuk memasukkan gambar hasil baca</span></div>
@@ -1499,7 +1679,7 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
       <div class="grid-2">
         <div class="card" style="justify-content:center;">
           <h3>Skenario 3: Penanganan File Tidak Ada</h3>
-          <ul class="clean-list" style="font-size:16px;">
+          <ul class="clean-list" style="font-size:15.5px;">
             <li><strong>Kondisi Uji:</strong> File <code>data_mahasiswa.txt</code> belum dibuat atau dihapus dari direktori kerja program.</li>
             <li><strong>Perilaku Program:</strong> Fungsi <code>fopen(..., "r")</code> mengembalikan <code>NULL</code>. Program tidak mengalami <em>crash</em> dan menampilkan pesan: <em>"File data_mahasiswa.txt tidak ditemukan. Simpan data dulu lewat menu 7."</em></li>
             <li><strong>Status Pengujian:</strong> <strong>Berhasil (Valid)</strong>.</li>
@@ -1526,7 +1706,7 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
       <div class="grid-2">
         <div class="card">
           <h3>Skenario 4: Mencari Data (Menu 3)</h3>
-          <p style="font-size:15px;"><strong>Hasil Diharapkan:</strong> Pencarian NRP (<code>strcmp</code>) maupun kata kunci nama (<code>strstr</code>) menemukan pointer data mahasiswa yang sesuai.</p>
+          <p style="font-size:14.5px;"><strong>Hasil Diharapkan:</strong> Pencarian NRP (<code>strcmp</code>) maupun kata kunci nama (<code>strstr</code>) menemukan pointer data mahasiswa yang sesuai.</p>
           <div class="ss-box" onclick="pilihGambar(this)">
             <input type="file" accept="image/*" onchange="muatGambar(this)">
             <div class="ss-placeholder">📸 Screenshot Skenario 4 (Hasil Cari Data)<span>Klik untuk memasukkan gambar pencarian NRP/Nama</span></div>
@@ -1534,7 +1714,7 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
         </div>
         <div class="card">
           <h3>Skenario 5: Menampilkan Laporan (Menu 9)</h3>
-          <p style="font-size:15px;"><strong>Hasil Diharapkan:</strong> Rekapitulasi total, persentase kelulusan, IPK ekstrem, daftar lolos, serta file <code>laporan_seleksi.txt</code> tercipta.</p>
+          <p style="font-size:14.5px;"><strong>Hasil Diharapkan:</strong> Rekapitulasi total, persentase kelulusan, IPK ekstrem, daftar lolos, serta file <code>laporan_seleksi.txt</code> tercipta.</p>
           <div class="ss-box" onclick="pilihGambar(this)">
             <input type="file" accept="image/*" onchange="muatGambar(this)">
             <div class="ss-placeholder">📸 Screenshot Skenario 5 (Output Laporan)<span>Klik untuk memasukkan gambar laporan rekapitulasi</span></div>
@@ -1583,7 +1763,6 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
 </div>
 
 <script>
-  // Navigasi tombol Sebelumnya / Berikutnya
   function geserSlide(arah) {
     const slides = Array.from(document.querySelectorAll('.slide'));
     const posisiTengah = window.scrollY + window.innerHeight / 2;
@@ -1596,7 +1775,17 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
     slides[target].scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  // Mode Fullscreen
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      geserSlide(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      geserSlide(-1);
+    }
+  });
+
   function toggleFullscreen() {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(() => {});
@@ -1605,7 +1794,28 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
     }
   }
 
-  // Klik kotak screenshot untuk memasukkan gambar
+  document.addEventListener('DOMContentLoaded', function() {
+    const boxes = document.querySelectorAll('.ss-box');
+    boxes.forEach((box, idx) => {
+      box.dataset.slotId = 'beasiswa_ss_' + idx;
+      try {
+        const saved = localStorage.getItem(box.dataset.slotId);
+        if (saved) tampilkanGambarDiBox(box, saved);
+      } catch (e) {}
+    });
+  });
+
+  function tampilkanGambarDiBox(box, dataUrl) {
+    const placeholder = box.querySelector('.ss-placeholder');
+    if (placeholder) placeholder.style.display = 'none';
+    let img = box.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      box.appendChild(img);
+    }
+    img.src = dataUrl;
+  }
+
   function pilihGambar(box) {
     const input = box.querySelector('input[type="file"]');
     if (input) input.click();
@@ -1616,23 +1826,34 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
     const reader = new FileReader();
     reader.onload = function(e) {
       const box = input.parentElement;
-      const placeholder = box.querySelector('.ss-placeholder');
-      if (placeholder) placeholder.style.display = 'none';
-      let img = box.querySelector('img');
-      if (!img) {
-        img = document.createElement('img');
-        box.appendChild(img);
+      const dataUrl = e.target.result;
+      tampilkanGambarDiBox(box, dataUrl);
+      if (box.dataset.slotId) {
+        try { localStorage.setItem(box.dataset.slotId, dataUrl); } catch (err) {}
       }
-      img.src = e.target.result;
     };
     reader.readAsDataURL(input.files[0]);
+  }
+
+  function hapusSemuaGambar() {
+    if (!confirm('Hapus semua screenshot yang tersimpan di browser?')) return;
+    document.querySelectorAll('.ss-box').forEach(box => {
+      if (box.dataset.slotId) {
+        try { localStorage.removeItem(box.dataset.slotId); } catch (e) {}
+      }
+      const img = box.querySelector('img');
+      if (img) img.remove();
+      const ph = box.querySelector('.ss-placeholder');
+      if (ph) ph.style.display = '';
+      const inp = box.querySelector('input[type="file"]');
+      if (inp) inp.value = '';
+    });
   }
 
   function tutupModalCanva() {
     document.getElementById('canvaModal').classList.remove('active');
   }
 
-  // Konversi elemen SVG ke DataURL PNG resolusi tinggi agar terbaca di PPTX & Canva
   function svgKePngDataUrl(svgEl) {
     return new Promise((resolve) => {
       const clone = svgEl.cloneNode(true);
@@ -1656,7 +1877,6 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
     });
   }
 
-  // Ekspor seluruh 23 slide ke .pptx (kompatibel PowerPoint & Canva)
   async function eksporKePPTX(bukaCanvaSetelahnya) {
     if (typeof PptxGenJS === 'undefined') {
       alert('Library PptxGenJS gagal dimuat. Pastikan perangkat terhubung ke internet lalu muat ulang halaman.');
@@ -1712,7 +1932,6 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
           continue;
         }
 
-        // Header standar untuk slide konten
         s.background = { color: 'FFFFFF' };
         s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.08, fill: { color: '1E3A8A' } });
         const tag = el.querySelector('.slide-tag')?.innerText.trim() || '';
@@ -1728,7 +1947,6 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
         });
         s.addShape(pptx.ShapeType.line, { x: 0.5, y: 0.95, w: 9.0, h: 0, line: { color: 'CBD5E1', width: 1 } });
 
-        // Konten spesifik berdasarkan tipe slide
         if (type === 'table') {
           const tableEl = el.querySelector('table.data-table');
           if (tableEl) {
@@ -1765,23 +1983,26 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
           }
         } else if (type === 'code') {
           const codeText = el.querySelector('pre.code-block')?.innerText || '';
-          s.addShape(pptx.ShapeType.rect, { x: 0.5, y: 1.1, w: 5.1, h: 3.95, fill: { color: '0F172A' } });
+          const lineCount = codeText.split('\n').length;
+          const codeFontSize = lineCount > 32 ? 6.5 : (lineCount > 24 ? 7.2 : 8.2);
+
+          s.addShape(pptx.ShapeType.rect, { x: 0.5, y: 1.1, w: 5.3, h: 3.95, fill: { color: '0F172A' } });
           s.addText(codeText, {
-            x: 0.6, y: 1.18, w: 4.9, h: 3.8,
-            fontFace: 'Consolas', fontSize: 8.5, color: 'E2E8F0', valign: 'top'
+            x: 0.6, y: 1.16, w: 5.1, h: 3.84,
+            fontFace: 'Consolas', fontSize: codeFontSize, color: 'E2E8F0', valign: 'top'
           });
 
           const ssImg = el.querySelector('.ss-box img');
           if (ssImg && ssImg.src) {
-            s.addImage({ data: ssImg.src, x: 5.8, y: 1.1, w: 3.7, h: 3.95, sizing: { type: 'contain', w: 3.7, h: 3.95 } });
+            s.addImage({ data: ssImg.src, x: 6.0, y: 1.1, w: 3.5, h: 3.95, sizing: { type: 'contain', w: 3.5, h: 3.95 } });
           } else {
             const ph = el.querySelector('.ss-placeholder')?.innerText.trim() || 'Ruang Screenshot Output';
             s.addShape(pptx.ShapeType.rect, {
-              x: 5.8, y: 1.1, w: 3.7, h: 3.95,
+              x: 6.0, y: 1.1, w: 3.5, h: 3.95,
               fill: { color: 'F1F5F9' },
               line: { color: '64748B', width: 1, dashType: 'dash' }
             });
-            s.addText(ph, { x: 5.95, y: 2.5, w: 3.4, h: 1.0, fontSize: 11, color: '475569', align: 'center' });
+            s.addText(ph, { x: 6.1, y: 2.5, w: 3.3, h: 1.0, fontSize: 10.5, color: '475569', align: 'center' });
           }
         } else if (type === 'cards' || type === 'list') {
           const cards = el.querySelectorAll('.card');
@@ -1791,6 +2012,22 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
               options: { bullet: true, fontSize: 13.5, color: '0F172A', paraSpaceAfter: 8 }
             }));
             s.addText(items, { x: 0.6, y: 1.15, w: 8.8, h: 3.85, valign: 'top' });
+          } else if (cards.length === 2) {
+            const wCard = 4.35;
+            cards.forEach((c, cIdx) => {
+              const xPos = 0.5 + cIdx * 4.65;
+              s.addShape(pptx.ShapeType.rect, {
+                x: xPos, y: 1.1, w: wCard, h: 3.95,
+                fill: { color: 'F8FAFC' }, line: { color: 'CBD5E1', width: 1 }
+              });
+              const h3 = c.querySelector('h3')?.innerText.trim() || '';
+              s.addText(h3, { x: xPos + 0.15, y: 1.2, w: wCard - 0.3, h: 0.35, fontSize: 14, bold: true, color: '1E3A8A' });
+              const lis = Array.from(c.querySelectorAll('li')).map(li => ({
+                text: li.innerText.trim(),
+                options: { bullet: true, fontSize: 11.5, color: '0F172A', paraSpaceAfter: 8 }
+              }));
+              s.addText(lis, { x: xPos + 0.15, y: 1.65, w: wCard - 0.3, h: 3.25, valign: 'top' });
+            });
           } else {
             const wCard = 2.85;
             cards.forEach((c, cIdx) => {
@@ -1864,7 +2101,6 @@ void tulisLaporan(FILE *out, Mahasiswa *data, int jumlah, const Kriteria *k) {
           }
         }
 
-        // Footer slide
         s.addText('Sistem Seleksi Beasiswa — Kelompok 5 (1-TKC)', {
           x: 0.5, y: 5.2, w: 7.0, h: 0.25, fontSize: 9.5, color: '64748B'
         });
